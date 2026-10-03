@@ -10,7 +10,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.15 });
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.15 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -78,8 +78,8 @@ export function Nav() {
 
 /* ---------- Hero ---------- */
 function NetworkField() {
-  const nodes = [[80,120],[220,60],[340,180],[480,90],[620,210],[760,110],[880,240],[160,300],[420,320],[700,340],[560,40],[300,420],[820,420]];
-  const links = [[0,1],[1,3],[3,10],[3,2],[2,8],[0,7],[7,8],[8,4],[4,5],[5,6],[4,9],[9,6],[8,11],[9,12],[2,4]];
+  const nodes: [number, number][] = [[80,120],[220,60],[340,180],[480,90],[620,210],[760,110],[880,240],[160,300],[420,320],[700,340],[560,40],[300,420],[820,420]];
+  const links: [number, number][] = [[0,1],[1,3],[3,10],[3,2],[2,8],[0,7],[7,8],[8,4],[4,5],[5,6],[4,9],[9,6],[8,11],[9,12],[2,4]];
   return (
     <svg viewBox="0 0 960 480" className="absolute inset-0 h-full w-full opacity-60" preserveAspectRatio="xMidYMid slice" aria-hidden>
       {links.map(([a, b], i) => (
@@ -343,7 +343,7 @@ export function Dashboard() {
 }
 
 /* ---------- Industries ---------- */
-const inds = [
+const inds: [string, string][] = [
   ["Financial Services", "Protect financial infrastructure, customer identities and sensitive transaction data."],
   ["Healthcare", "Safeguard patient records, clinical systems and connected medical devices."],
   ["Technology", "Secure your SaaS platforms, code pipelines and customer data at scale."],
@@ -366,10 +366,10 @@ export function Industries() {
         <div key={a} className="panel mt-8 grid gap-8 p-10 animate-reveal md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <span className="font-mono text-sm text-muted-foreground">0{a + 1} / 0{inds.length}</span>
-            <h3 className="mt-4 text-3xl font-semibold md:text-4xl">{inds[a][0]}</h3>
-            <p className="mt-4 max-w-xl text-lg text-muted-foreground">{inds[a][1]}</p>
+            <h3 className="mt-4 text-3xl font-semibold md:text-4xl">{inds[a]![0]}</h3>
+            <p className="mt-4 max-w-xl text-lg text-muted-foreground">{inds[a]![1]}</p>
           </div>
-          <a href="#contact" className="group inline-flex items-center gap-2 font-medium text-cyan">Explore {inds[a][0].split(" ")[0]} Security <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
+          <a href="#contact" className="group inline-flex items-center gap-2 font-medium text-cyan">Explore {inds[a]![0].split(" ")[0]} Security <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
         </div>
       </div>
     </section>
@@ -383,7 +383,7 @@ function Count({ to, suffix = "", decimals = 0 }: { to: number; suffix?: string;
   useEffect(() => {
     const el = ref.current; if (!el) return;
     const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; io.disconnect();
+      if (!e?.isIntersecting) return; io.disconnect();
       const start = performance.now();
       const tick = (t: number) => { const p = Math.min(1, (t - start) / 1600); setV(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
@@ -404,7 +404,7 @@ export function Metrics() {
       <div className={`${wrap} grid gap-10 md:grid-cols-4`}>
         {m.map((x, i) => (
           <Reveal key={x.l} delay={i * 100} className="border-l border-primary/40 pl-6">
-            <p className="font-display text-5xl font-semibold text-gradient md:text-6xl"><Count to={x.v} suffix={x.s} decimals={x.d} /></p>
+            <p className="font-display text-5xl font-semibold text-gradient md:text-6xl"><Count to={x.v} suffix={x.s} decimals={x.d ?? 0} /></p>
             <p className="mt-3 text-muted-foreground">{x.l}</p>
           </Reveal>
         ))}
@@ -471,7 +471,7 @@ export function CaseStudies() {
 }
 
 export function Insights() {
-  const it = [
+  const it: [string, string][] = [
     ["Threat Intelligence", "Latest developments in the threat landscape"],
     ["Security Guide", "Practical security guidance for organizations"],
     ["Case Study", "How we helped secure a critical environment"],
