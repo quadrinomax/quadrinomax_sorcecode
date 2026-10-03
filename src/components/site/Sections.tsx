@@ -84,8 +84,8 @@ function NetworkField() {
     <svg viewBox="0 0 960 480" className="absolute inset-0 h-full w-full opacity-60" preserveAspectRatio="xMidYMid slice" aria-hidden>
       {links.map(([a, b], i) => (
         <g key={i}>
-          <line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke="var(--border)" strokeWidth="1" />
-          {i % 3 === 0 && <line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke="var(--cyan)" strokeWidth="1.2" className="animate-dash" style={{ animationDuration: `${3 + (i % 4)}s` }} />}
+          <line x1={nodes[a]![0]} y1={nodes[a]![1]} x2={nodes[b]![0]} y2={nodes[b]![1]} stroke="var(--border)" strokeWidth="1" />
+          {i % 3 === 0 && <line x1={nodes[a]![0]} y1={nodes[a]![1]} x2={nodes[b]![0]} y2={nodes[b]![1]} stroke="var(--cyan)" strokeWidth="1.2" className="animate-dash" style={{ animationDuration: `${3 + (i % 4)}s` }} />}
         </g>
       ))}
       {nodes.map(([x, y], i) => (
