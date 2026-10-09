@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Nav, Hero, Trust, Landscape, Solutions, Architecture, Dashboard, Industries,
-  Metrics, Ecosystem, CaseStudies, Insights, About, CTA, Footer,
+  Metrics, Ecosystem, CaseStudies, Testimonials, Pricing, Insights, About, CTA, Footer,
 } from "@/components/site/Sections";
+import { ThreatSimulator } from "@/components/site/ThreatSimulator";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,10 +30,13 @@ function Index() {
         <Solutions />
         <Architecture />
         <Dashboard />
+        <ThreatSimulator />
         <Industries />
         <Metrics />
         <Ecosystem />
         <CaseStudies />
+        <Testimonials />
+        <Pricing />
         <Insights />
         <About />
         <CTA />

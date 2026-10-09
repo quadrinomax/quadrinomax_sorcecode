@@ -1,26 +1,33 @@
-# Complete Your Way
+# Finish with Flair
 
-complete this process
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://finish-with-flair.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4ad7e5d3-be57-4ffd-a363-6eb344052e91).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+A modern marketing site built with React, TanStack Router, and TanStack Start.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+```
+
+## Production build
+
+```sh
+npm run build
+```
+
+## Deploy to Vercel
+
+This app uses TanStack Start with Nitro's Vercel preset for server-side rendering.
+
+1. Import the repository into Vercel.
+2. Set the **Root Directory** to the folder containing this `package.json` if the app is inside a subfolder.
+3. Use `npm run build` as the build command. Leave the output directory unset so Vercel can use Nitro's generated deployment output.
+4. Deploy. Add any environment variables required by your own integrations in the Vercel project settings.
+
+## Test suite
+
+```sh
+npm test
 ```

@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import {
-  ArrowRight, ArrowUpRight, Cloud, Cpu, Network, Radar, ShieldCheck, Code2,
+  ArrowRight, ArrowUpRight, Cloud, ShieldCheck,
   Lock, Fingerprint, Database, ChevronDown, Menu, X, Github, Linkedin, Twitter,
+  Sun, Moon,
 } from "lucide-react";
+import { useTheme } from "@/lib/theme";
+import { useContactModal } from "@/components/site/ContactModal";
+import { SecurityAdvisories } from "@/components/site/SecurityAdvisories";
+import { securitySolutions } from "@/lib/solutions";
 
 /* ---------- helpers ---------- */
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
@@ -10,6 +16,10 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("in");
+      return;
+    }
     const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.15 });
     io.observe(el);
     return () => io.disconnect();
@@ -30,46 +40,79 @@ function SectionHead({ eyebrow, title, sub, center }: { eyebrow: string; title: 
 const wrap = "mx-auto w-full max-w-7xl px-6";
 
 /* ---------- Nav ---------- */
-const solutions = ["Managed Security", "Cloud Security", "Endpoint Security", "Network Security", "Application Security", "Security Operations"];
-
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const { openContactModal } = useContactModal();
+
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-border bg-background/75 backdrop-blur-xl" : "border-b border-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-border bg-background/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <div className={`${wrap} flex h-16 items-center justify-between`}>
-        <a href="#top" className="flex items-center gap-2 font-display text-lg font-semibold">
+        <a href="/#top" className="flex items-center gap-2 font-display text-lg font-semibold">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-accent shadow-glow"><ShieldCheck className="h-4 w-4 text-primary-foreground" /></span>
           Aegion
         </a>
-        <nav className="hidden items-center gap-8 text-sm text-muted-foreground lg:flex">
+        <nav className="hidden items-center gap-7 text-sm text-muted-foreground lg:flex">
           <div className="group relative">
             <button className="flex items-center gap-1 transition-colors hover:text-foreground">Solutions <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" /></button>
             <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
               <div className="panel w-64 p-2">
-                {solutions.map((s) => <a key={s} href="#solutions" className="block rounded-md px-3 py-2 hover:bg-accent hover:text-foreground">{s}</a>)}
+                {securitySolutions.map((solution) => (
+                  <Link key={solution.slug} to="/solutions/$slug" params={{ slug: solution.slug }} className="block rounded-md px-3 py-2 hover:bg-accent hover:text-foreground">
+                    {solution.title}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
-          {[["Industries", "#industries"], ["Platform", "#platform"], ["Company", "#about"], ["Resources", "#insights"]].map(([l, h]) => (
+          {[["Threat Lab", "/#simulator"], ["Industries", "/#industries"], ["Platform", "/#platform"], ["Pricing", "/#pricing"], ["Testimonials", "/#testimonials"], ["Company", "/#about"], ["Advisories", "/#insights"]].map(([l, h]) => (
             <a key={l} href={h} className="transition-colors hover:text-foreground">{l}</a>
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <a href="#contact" className="hidden rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:shadow-glow sm:inline-flex">Contact Us</a>
+          {/* Dark / Light Mode Switcher */}
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle Theme"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-card/60 text-muted-foreground transition-all hover:border-primary hover:text-foreground"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4 text-yellow-400" /> : <Moon className="h-4 w-4 text-primary" />}
+          </button>
+
+          <button
+            onClick={() => openContactModal("General Architecture Review")}
+            className="hidden rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:shadow-glow sm:inline-flex"
+          >
+            Contact Us
+          </button>
           <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
         </div>
       </div>
       {open && (
-        <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-xl lg:hidden">
-          {["Solutions", "Industries", "Platform", "Company", "Resources", "Contact"].map((l) => (
-            <a key={l} onClick={() => setOpen(false)} href={`#${l === "Company" ? "about" : l === "Resources" ? "insights" : l.toLowerCase()}`} className="block py-2 text-muted-foreground">{l}</a>
+        <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-xl lg:hidden space-y-2">
+          {["Solutions", "Threat Lab", "Industries", "Platform", "Pricing", "Testimonials", "Company", "Advisories"].map((l) => (
+            <a
+              key={l}
+              onClick={() => setOpen(false)}
+              href={`/#${l === "Threat Lab" ? "simulator" : l === "Company" ? "about" : l === "Advisories" ? "insights" : l.toLowerCase()}`}
+              className="block py-1.5 text-muted-foreground hover:text-foreground"
+            >
+              {l}
+            </a>
           ))}
+          <button
+            onClick={() => { setOpen(false); openContactModal("Mobile Menu Consultation"); }}
+            className="mt-3 w-full rounded-lg bg-primary py-2 text-center text-sm font-medium text-primary-foreground"
+          >
+            Contact Security Expert
+          </button>
         </div>
       )}
     </header>
@@ -95,69 +138,33 @@ function NetworkField() {
   );
 }
 
-function ThreatCard() {
-  const rows = [
-    { t: "Credential stuffing blocked", s: "success", time: "00:02" },
-    { t: "Anomalous login · flagged", s: "warning", time: "00:14" },
-    { t: "Malware signature quarantined", s: "success", time: "00:31" },
-    { t: "Lateral movement contained", s: "destructive", time: "01:07" },
-  ];
-  const tone: Record<string, string> = { success: "bg-success", warning: "bg-warning", destructive: "bg-destructive" };
-  return (
-    <div className="panel relative w-full max-w-md overflow-hidden p-6 shadow-glow animate-float-slow">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-cyan/10 to-transparent animate-scan" />
-      <div className="flex items-center justify-between">
-        <p className="eyebrow">Cyber Threat Intelligence</p>
-        <span className="flex items-center gap-2 font-mono text-xs text-success"><span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse-dot" />LIVE</span>
-      </div>
-      <div className="mt-6 flex items-end gap-3">
-        <span className="font-display text-5xl font-semibold">1,284</span>
-        <span className="pb-2 text-sm text-muted-foreground">threats analyzed today</span>
-      </div>
-      <div className="mt-5 flex h-12 items-end gap-1">
-        {[30,45,28,60,42,70,55,38,64,80,52,46,72,58,40,66,48,74,62,50].map((h, i) => (
-          <div key={i} className="flex-1 rounded-sm bg-gradient-accent opacity-70" style={{ height: `${h}%` }} />
-        ))}
-      </div>
-      <ul className="mt-6 space-y-3 border-t border-border pt-5 text-sm">
-        {rows.map((r) => (
-          <li key={r.t} className="flex items-center gap-3">
-            <span className={`h-2 w-2 rounded-full ${tone[r.s]}`} />
-            <span className="flex-1 text-muted-foreground">{r.t}</span>
-            <span className="font-mono text-xs text-muted-foreground">{r.time}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 font-mono text-[10px] text-muted-foreground/70">ILLUSTRATIVE INTERFACE</p>
-    </div>
-  );
-}
-
 export function Hero() {
+  const { openContactModal } = useContactModal();
+
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
+    <section id="top" className="relative overflow-hidden pt-32 pb-24 md:pt-44 md:pb-36">
       <div className="absolute inset-0 grid-bg" />
       <NetworkField />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
-      <div className={`${wrap} relative grid items-center gap-16 lg:grid-cols-[1.2fr_1fr]`}>
-        <div>
-          <p className="eyebrow animate-reveal">Cybersecurity / AI-driven security</p>
-          <h1 className="mt-6 text-5xl font-semibold leading-[1.02] animate-reveal md:text-7xl" style={{ animationDelay: "120ms" }}>
-            Defend What Matters.<br /><span className="text-gradient">Secure What Comes Next.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground animate-reveal" style={{ animationDelay: "240ms" }}>
-            Advanced cybersecurity solutions designed to protect infrastructure, identities, applications and data.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4 animate-reveal" style={{ animationDelay: "360ms" }}>
-            <a href="#solutions" className="group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-all hover:shadow-glow">
-              Explore Solutions <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-lg border border-border bg-card/50 px-6 py-3 font-medium transition-colors hover:border-primary">
-              Talk to an Expert
-            </a>
-          </div>
+      <div className={`${wrap} relative text-center max-w-4xl mx-auto`}>
+        <p className="eyebrow animate-reveal">Cybersecurity / AI-driven security</p>
+        <h1 className="mt-6 text-5xl font-semibold leading-[1.05] animate-reveal md:text-7xl" style={{ animationDelay: "120ms" }}>
+          Defend What Matters.<br /><span className="text-gradient">Secure What Comes Next.</span>
+        </h1>
+        <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-reveal" style={{ animationDelay: "240ms" }}>
+          Advanced cybersecurity solutions engineered to protect cloud infrastructure, identities, modern applications and enterprise data from zero-day threats.
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-4 animate-reveal" style={{ animationDelay: "360ms" }}>
+          <a href="#solutions" className="group inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3.5 font-medium text-primary-foreground transition-all hover:shadow-glow">
+            Explore Solutions <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </a>
+          <button
+            onClick={() => openContactModal("Cloud & AI Infrastructure Defense")}
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card/60 px-7 py-3.5 font-medium transition-colors hover:border-primary hover:text-foreground"
+          >
+            Talk to an Expert
+          </button>
         </div>
-        <div className="flex justify-center lg:justify-end animate-reveal" style={{ animationDelay: "500ms" }}><ThreatCard /></div>
       </div>
     </section>
   );
@@ -165,13 +172,33 @@ export function Hero() {
 
 /* ---------- Trust ---------- */
 export function Trust() {
+  const { theme } = useTheme();
+  const integrations = [
+    { name: "AWS", src: "/logos/AWS.svg", crop: false },
+    { name: "Microsoft Azure", src: "/logos/Microsoft_Azure.svg", crop: false },
+    { name: "Google Cloud", src: "/logos/Google-Cloud.png", crop: true },
+    {
+      name: "CrowdStrike",
+      src: theme === "dark" ? "/logos/crowdstrike-dark.svg" : "/logos/crowdstrike-light.svg",
+      crop: true,
+    },
+    { name: "Cloudflare", src: "/logos/Cloudflare.svg", crop: false },
+    { name: "Okta", src: "/logos/Okta.svg", crop: false },
+  ] as const;
+
   return (
-    <section className="border-y border-border bg-surface/60 py-12">
-      <div className={`${wrap} flex flex-col items-center gap-8 md:flex-row md:justify-between`}>
-        <p className="eyebrow shrink-0 text-muted-foreground">Integrates with your stack</p>
-        <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 font-display text-xl font-semibold text-muted-foreground/70">
-          {["AWS", "Microsoft Azure", "Google Cloud", "CrowdStrike", "Cloudflare", "Okta"].map((p) => (
-            <span key={p} className="transition-colors hover:text-foreground">{p}</span>
+    <section className="border-y border-border bg-surface/60 py-10">
+      <div className={`${wrap} flex flex-col items-center gap-6 md:flex-row md:gap-10`}>
+        <p className="eyebrow shrink-0 text-center text-muted-foreground md:text-left">Integrates with your stack</p>
+        <div className="grid w-full grid-cols-2 items-center gap-x-5 gap-y-6 sm:grid-cols-3 md:flex-1 md:grid-cols-6 md:gap-x-6">
+          {integrations.map((integration) => (
+            <div key={integration.name} className="grid h-12 min-w-0 place-items-center px-2">
+              <img
+                src={integration.src}
+                alt={integration.name}
+                className={`h-10 w-full ${integration.crop ? "object-cover" : "object-contain"}`}
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -221,35 +248,27 @@ export function Landscape() {
 }
 
 /* ---------- Solutions ---------- */
-const sols = [
-  { t: "Cloud Security", d: "Secure your cloud infrastructure against evolving threats.", tags: "AWS · Azure · GCP", i: Cloud },
-  { t: "Endpoint Security", d: "Protect devices and workloads with behavioral detection.", tags: "EDR · XDR · MDM", i: Cpu },
-  { t: "Network Security", d: "Detect and prevent intrusions across every segment.", tags: "NDR · ZTNA · Firewall", i: Network },
-  { t: "Application Security", d: "Find and fix vulnerabilities before attackers do.", tags: "SAST · DAST · API", i: Code2 },
-  { t: "Managed Security", d: "An extension of your team, from strategy to operations.", tags: "MSSP · vCISO · GRC", i: ShieldCheck },
-  { t: "Security Operations", d: "24/7 monitoring, threat hunting and incident response.", tags: "SOC · SIEM · SOAR", i: Radar },
-];
 export function Solutions() {
   return (
     <section id="solutions" className="bg-surface/50 py-28">
       <div className={wrap}>
         <SectionHead eyebrow="Our solutions" title="End-to-end protection, engineered for scale." sub="Six disciplines, one coordinated defense — designed around how modern infrastructure actually works." />
         <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {sols.map((s, i) => (
-            <Reveal key={s.t} delay={i * 80}>
-              <a href="#contact" className="group relative block h-full overflow-hidden rounded-xl border border-border bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow">
+          {securitySolutions.map((s, i) => (
+            <Reveal key={s.slug} delay={i * 80}>
+              <Link to="/solutions/$slug" params={{ slug: s.slug }} className="group relative block h-full overflow-hidden rounded-xl border border-border bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow">
                 <div className="pointer-events-none absolute inset-0 grid-bg opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="relative">
                   <div className="flex items-start justify-between">
                     <span className="font-mono text-sm text-muted-foreground">0{i + 1}</span>
                     <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan" />
                   </div>
-                  <s.i className="mt-10 h-8 w-8 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:text-cyan" />
-                  <h3 className="mt-5 text-xl font-semibold uppercase tracking-wide">{s.t}</h3>
-                  <p className="mt-3 text-muted-foreground">{s.d}</p>
+                  <s.icon className="mt-10 h-8 w-8 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:text-cyan" />
+                  <h3 className="mt-5 text-xl font-semibold uppercase tracking-wide">{s.title}</h3>
+                  <p className="mt-3 text-muted-foreground">{s.description}</p>
                   <p className="mt-8 font-mono text-xs text-muted-foreground/80">{s.tags}</p>
                 </div>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -382,6 +401,7 @@ function Count({ to, suffix = "", decimals = 0 }: { to: number; suffix?: string;
   const [v, setV] = useState(0);
   useEffect(() => {
     const el = ref.current; if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { setV(to); return; }
     const io = new IntersectionObserver(([e]) => {
       if (!e?.isIntersecting) return; io.disconnect();
       const start = performance.now();
@@ -415,14 +435,34 @@ export function Metrics() {
 
 /* ---------- Ecosystem ---------- */
 export function Ecosystem() {
+  const { theme } = useTheme();
+  const platforms = [
+    { name: "AWS", src: "/logos/AWS.svg", darkModeWhite: true },
+    { name: "Microsoft", src: "/logos/Microsoft.svg", darkModeWhite: true },
+    {
+      name: "CrowdStrike",
+      src: theme === "dark" ? "/logos/crowdstrike-dark.svg" : "/logos/crowdstrike-light.svg",
+      darkModeWhite: false,
+    },
+    { name: "Cloudflare", src: "/logos/Cloudflare.svg", darkModeWhite: true },
+    { name: "Cisco", src: "/logos/Cisco.svg", darkModeWhite: true },
+    { name: "Fortinet", src: "/logos/Fortinet.svg", darkModeWhite: true },
+  ] as const;
+
   return (
     <section className="py-28">
       <div className={`${wrap} grid gap-16 lg:grid-cols-2`}>
         <div>
           <SectionHead eyebrow="Security ecosystem" title="Built on the platforms you trust." />
-          <div className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border">
-            {["AWS", "Microsoft", "CrowdStrike", "Cloudflare", "Cisco", "Fortinet"].map((p) => (
-              <div key={p} className="grid h-24 place-items-center bg-background font-display font-semibold text-muted-foreground transition-colors hover:bg-card hover:text-foreground">{p}</div>
+          <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
+            {platforms.map((platform) => (
+              <div key={platform.name} className="grid h-24 place-items-center bg-background px-4 transition-colors hover:bg-card">
+                <img
+                  src={platform.src}
+                  alt={platform.name}
+                  className={`h-10 w-28 object-contain ${theme === "dark" && platform.darkModeWhite ? "brightness-0 invert" : ""}`}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -470,6 +510,115 @@ export function CaseStudies() {
   );
 }
 
+export function Testimonials() {
+  const quotes = [
+    {
+      quote: "Aegion gave us a single operational view across cloud, identity, and endpoint security. We cut incident response time by 58% in one quarter.",
+      name: "Nadia Brooks",
+      role: "CISO, Northstar Health",
+      score: "4.9/5 customer rating",
+    },
+    {
+      quote: "The team translated complex threat data into action. We deployed faster, reduced alert fatigue, and improved board-level reporting immediately.",
+      name: "Daniel Kim",
+      role: "VP Security, Harbor Finance",
+      score: "2.4x faster detection",
+    },
+    {
+      quote: "From architecture reviews to 24/7 defense, their engagement felt like an extension of our internal security function from day one.",
+      name: "Sarah Lopez",
+      role: "Chief Risk Officer, Meridian Grid",
+      score: "99.9% platform coverage",
+    },
+  ];
+
+  return (
+    <section id="testimonials" className="py-28">
+      <div className={wrap}>
+        <SectionHead eyebrow="Customer stories" title="Trusted by teams that cannot afford guesswork." sub="From growth-stage companies to regulated enterprises, we help security leaders move faster with confidence." />
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {quotes.map((item, i) => (
+            <Reveal key={item.name} delay={i * 90} className="rounded-xl border border-border bg-card p-7 shadow-glow">
+              <div className="flex items-center gap-1 text-yellow-400">
+                {Array.from({ length: 5 }).map((_, j) => <span key={j}>★</span>)}
+              </div>
+              <p className="mt-5 text-lg leading-8 text-foreground">“{item.quote}”</p>
+              <div className="mt-8 border-t border-border pt-5">
+                <p className="font-semibold">{item.name}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{item.role}</p>
+              </div>
+              <p className="mt-4 font-mono text-xs text-cyan">{item.score}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Pricing() {
+  const { openContactModal } = useContactModal();
+
+  const plans = [
+    {
+      name: "Starter",
+      description: "For lean teams building a stronger security baseline.",
+      price: "$1,200",
+      cadence: "/month",
+      featured: false,
+      features: ["Threat monitoring", "Identity protection", "Quarterly advisory calls", "Security policy review"],
+    },
+    {
+      name: "Growth",
+      description: "For scaling organizations that need proactive coverage.",
+      price: "$3,600",
+      cadence: "/month",
+      featured: true,
+      features: ["Everything in Starter", "SOC coverage", "24/7 detection and alerting", "Custom response workflows"],
+    },
+    {
+      name: "Enterprise",
+      description: "For regulated and multi-team environments with custom needs.",
+      price: "Custom",
+      cadence: "",
+      featured: false,
+      features: ["Dedicated security team", "Custom integrations", "Executive reporting", "Onboarding and governance support"],
+    },
+  ];
+
+  return (
+    <section id="pricing" className="bg-surface/50 py-28">
+      <div className={wrap}>
+        <SectionHead eyebrow="Simple pricing" title="Choose the coverage model that matches your risk posture." sub="Clear plans, real outcomes, and room to expand as your environment grows." />
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {plans.map((plan, i) => (
+            <Reveal key={plan.name} delay={i * 80} className={`rounded-xl border p-7 ${plan.featured ? "border-primary bg-primary/5 shadow-glow" : "border-border bg-card"}`}>
+              {plan.featured && <span className="inline-flex rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-cyan">Most popular</span>}
+              <p className="mt-5 text-xl font-semibold">{plan.name}</p>
+              <p className="mt-3 text-sm text-muted-foreground">{plan.description}</p>
+              <div className="mt-6 flex items-end gap-2">
+                <span className="font-display text-4xl font-semibold">{plan.price}</span>
+                <span className="pb-2 text-sm text-muted-foreground">{plan.cadence}</span>
+              </div>
+              <ul className="mt-7 space-y-3 text-sm text-muted-foreground">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-success" />{feature}</li>
+                ))}
+              </ul>
+              <button
+                onClick={() => openContactModal(`${plan.name} Plan Request`)}
+                className={`mt-8 inline-flex w-full justify-center rounded-lg px-4 py-3 font-medium transition-all ${plan.featured ? "bg-primary text-primary-foreground hover:shadow-glow" : "border border-border bg-background hover:border-primary hover:text-foreground"}`}
+              >
+                {plan.featured ? "Get started" : "Talk to sales"}
+              </button>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Insights() {
   const it: [string, string][] = [
     ["Threat Intelligence", "Latest developments in the threat landscape"],
@@ -484,14 +633,19 @@ export function Insights() {
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {it.map(([t, d], i) => (
             <Reveal key={t} delay={i * 80}>
-              <a href="#" className="group flex h-full flex-col rounded-xl border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/60">
+              <a href="#contact" className="group flex h-full flex-col rounded-xl border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/60">
                 <span className="font-mono text-xs text-cyan">{t.toUpperCase()}</span>
                 <p className="mt-6 flex-1 text-lg font-medium">{d}</p>
-                <span className="mt-8 inline-flex items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground">Read more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                <span className="mt-8 inline-flex items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground">Read report <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
               </a>
             </Reveal>
           ))}
         </div>
+
+        {/* Live Zero-Day / CVE Intelligence Stream */}
+        <Reveal delay={200}>
+          <SecurityAdvisories />
+        </Reveal>
       </div>
     </section>
   );
@@ -523,6 +677,8 @@ export function About() {
 
 /* ---------- CTA ---------- */
 export function CTA() {
+  const { openContactModal } = useContactModal();
+
   return (
     <section id="contact" className="relative overflow-hidden py-32">
       <div className="absolute inset-0 grid-bg" />
@@ -531,9 +687,12 @@ export function CTA() {
         <p className="eyebrow">Is your organization ready</p>
         <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold md:text-6xl">For the next threat?</h2>
         <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">Identify your risks. Strengthen your defenses. Respond with confidence.</p>
-        <a href="mailto:security@aegion.example" className="group mt-10 inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-4 font-medium text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5">
+        <button
+          onClick={() => openContactModal("Enterprise Threat Defense")}
+          className="group mt-10 inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-4 font-medium text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5"
+        >
           Talk to a Security Expert <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </a>
+        </button>
       </Reveal>
     </section>
   );
@@ -565,7 +724,26 @@ export function Footer() {
           <div key={h}>
             <p className="text-sm font-semibold">{h}</p>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-              {ls.map((l) => <li key={l}><a href="#" className="hover:text-foreground">{l}</a></li>)}
+              {ls.map((l) => {
+                const solution = securitySolutions.find(
+                  (item) => item.title === l || (l === "SOC" && item.slug === "security-operations"),
+                );
+                return (
+                  <li key={l}>
+                    {solution ? (
+                      <Link
+                        to="/solutions/$slug"
+                        params={{ slug: solution.slug }}
+                        className="hover:text-foreground"
+                      >
+                        {l}
+                      </Link>
+                    ) : (
+                      <a href="#" className="hover:text-foreground">{l}</a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}

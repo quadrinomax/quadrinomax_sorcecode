@@ -12,7 +12,11 @@ function renderAt(path: string) {
     context: { queryClient },
     history: createMemoryHistory({ initialEntries: [path] }),
   });
-  return render(<RouterProvider router={router} />);
+
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+
+  return render(<RouterProvider router={router} />, { container });
 }
 
 afterEach(() => {

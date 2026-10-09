@@ -1,5 +1,4 @@
-@import "tailwindcss" source(none);
-@source "../src";
+@import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -68,15 +67,49 @@
     0 20px 60px -20px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
+.light, html.light {
+  --background: oklch(0.985 0.005 250);     /* clean light background */
+  --surface: oklch(0.95 0.01 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 255);
+  --foreground: oklch(0.15 0.03 255);      /* sharp dark typography */
+  --primary: oklch(0.55 0.22 259);
+  --primary-foreground: oklch(0.99 0 0);
+  --cyan: oklch(0.60 0.16 215);
+  --secondary: oklch(0.93 0.012 250);
+  --secondary-foreground: oklch(0.18 0.03 255);
+  --muted: oklch(0.93 0.012 250);
+  --muted-foreground: oklch(0.48 0.03 255);
+  --accent: oklch(0.92 0.02 250);
+  --accent-foreground: oklch(0.15 0.03 255);
+  --success: oklch(0.60 0.18 150);
+  --warning: oklch(0.70 0.16 70);
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.015 250);
+  --input: oklch(0.88 0.015 250);
+  --ring: oklch(0.55 0.22 259);
+
+  --gradient-accent: linear-gradient(120deg, var(--primary), var(--cyan));
+  --glow-primary: 0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent),
+    0 16px 40px -16px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
 @layer base {
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }
   body {
-    background-color: var(--color-background);
+    background:
+      radial-gradient(circle at top, color-mix(in oklab, var(--primary) 16%, transparent), transparent 35%),
+      radial-gradient(circle at bottom right, color-mix(in oklab, var(--cyan) 12%, transparent), transparent 30%),
+      var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  a { text-decoration: none; }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
 
@@ -107,6 +140,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   backdrop-filter: blur(12px);
+  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.18);
 }
 
 @keyframes dash { to { stroke-dashoffset: -40; } }
