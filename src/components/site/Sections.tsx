@@ -333,17 +333,17 @@ export function Dashboard() {
         <Reveal>
           <div className="panel relative overflow-hidden p-6 shadow-glow md:p-8">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary/10 to-transparent animate-scan" />
-            <div className="flex items-center justify-between border-b border-border pb-5">
-              <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground">SECURITY OPERATIONS CENTER</p>
-              <span className="flex items-center gap-2 rounded-full border border-success/40 bg-success/10 px-3 py-1 font-mono text-xs text-success">
+            <div className="flex flex-col items-start gap-3 border-b border-border pb-4 md:flex-row md:items-center md:justify-between md:gap-0 md:pb-5">
+              <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground md:tracking-[0.2em]">SECURITY OPERATIONS CENTER</p>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-success/40 bg-success/10 px-3 py-1.5 font-mono text-xs text-success md:py-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse-dot" /> THREAT LEVEL · LOW
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-4 py-6">
+            <div className="grid grid-cols-3 gap-2 py-5 md:gap-4 md:py-6">
               {[["Threats", "128", "text-foreground"], ["Incidents", "04", "text-warning"], ["Assets", "8,421", "text-foreground"]].map(([l, v, c]) => (
-                <div key={l} className="rounded-lg border border-border bg-background/50 p-4">
-                  <p className="text-xs text-muted-foreground">{l}</p>
-                  <p className={`mt-2 font-display text-3xl font-semibold ${c}`}>{v}</p>
+                <div key={l} className="min-w-0 rounded-lg border border-border bg-background/50 p-2.5 sm:p-3 md:p-4">
+                  <p className="text-[11px] text-muted-foreground sm:text-xs">{l}</p>
+                  <p className={`mt-2 whitespace-nowrap font-display text-[clamp(1.25rem,6vw,1.875rem)] font-semibold md:text-3xl ${c}`}>{v}</p>
                 </div>
               ))}
             </div>
@@ -355,9 +355,11 @@ export function Dashboard() {
               <path d="M0 80 L40 72 L70 76 L100 40 L130 70 L170 66 L200 74 L230 30 L260 62 L300 58 L330 70 L370 50 L400 60 V100 H0Z" fill="url(#ar)" />
               <path d="M0 80 L40 72 L70 76 L100 40 L130 70 L170 66 L200 74 L230 30 L260 62 L300 58 L330 70 L370 50 L400 60" fill="none" stroke="var(--cyan)" strokeWidth="2" />
             </svg>
-            <div className="mt-5 grid gap-2 border-t border-border pt-5 text-sm sm:grid-cols-3">
-              {["Endpoint", "Network", "Cloud"].map((x) => (
-                <span key={x} className="flex items-center gap-2 text-muted-foreground"><span className="h-2 w-2 rounded-full bg-success" />{x} protected</span>
+            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm md:mt-5 md:grid-cols-3 md:gap-2 md:pt-5">
+              {["Endpoint", "Network", "Cloud"].map((x, i) => (
+                <span key={x} className={`flex items-center gap-2 text-muted-foreground ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}>
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-success" />{x} protected
+                </span>
               ))}
             </div>
           </div>
