@@ -241,14 +241,22 @@ export function Landscape() {
         </div>
         <Reveal className="mt-16 text-center sm:mt-20">
           <p className="eyebrow">We help you stay ahead</p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:gap-6">
-            {steps.map((s, i) => (
-              <div key={s} className="flex items-center gap-3 md:gap-6">
-                <span className="rounded-full border border-primary/40 bg-primary/10 px-6 py-3 font-display text-lg font-semibold md:text-2xl">{s}</span>
-                {i < steps.length - 1 && <ArrowRight className="h-5 w-5 text-cyan" />}
-              </div>
+          <ol
+            aria-label="Our security process"
+            className="mx-auto mt-7 grid max-w-xl grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:flex lg:max-w-none lg:items-center lg:justify-center lg:gap-3 xl:gap-6"
+          >
+            {steps.map((step, i) => (
+              <li key={step} className="flex min-w-0 items-center gap-3 lg:gap-3 xl:gap-6">
+                <div className="flex min-h-[68px] w-full items-center justify-center gap-3 rounded-xl border border-primary/30 bg-card/60 px-3 py-3 sm:min-h-[76px] lg:min-h-0 lg:w-auto lg:rounded-full lg:border-primary/40 lg:bg-primary/10 lg:px-6 lg:py-3">
+                  <span className="font-mono text-xs text-cyan lg:hidden">0{i + 1}</span>
+                  <span className="font-display text-lg font-semibold sm:text-xl lg:text-2xl">{step}</span>
+                </div>
+                {i < steps.length - 1 && (
+                  <ArrowRight aria-hidden="true" className="hidden h-5 w-5 shrink-0 text-cyan lg:block" />
+                )}
+              </li>
             ))}
-          </div>
+          </ol>
         </Reveal>
       </div>
     </section>
