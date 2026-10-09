@@ -125,16 +125,16 @@ export function ThreatSimulator() {
   };
 
   return (
-    <section id="simulator" className="relative overflow-hidden border-t border-border py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+    <section id="simulator" className="relative py-24 border-t border-border overflow-hidden">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
           <div className="flex items-center gap-2 mb-3">
             <span className="grid h-6 w-6 place-items-center rounded-md bg-cyan/20 text-cyan">
               <Zap className="h-3.5 w-3.5" />
             </span>
             <p className="eyebrow">Interactive Live Playground</p>
           </div>
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
             Simulate a Real-Time Cyberattack
           </h2>
           <p className="mt-4 text-base text-muted-foreground">
@@ -143,7 +143,7 @@ export function ThreatSimulator() {
         </div>
 
         {/* Vector selector tabs */}
-        <div className="mt-8 flex flex-wrap justify-center gap-2 sm:mt-12 sm:gap-3">
+        <div className="mt-12 flex flex-wrap justify-center gap-2 sm:gap-3">
           {ATTACK_VECTORS.map((vec) => (
             <button
               key={vec.id}
@@ -164,11 +164,11 @@ export function ThreatSimulator() {
         </div>
 
         {/* Interactive Console Grid */}
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Telemetry panel */}
-          <div className="panel flex flex-col justify-between p-4 sm:p-6">
+          <div className="panel p-6 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+              <div className="flex items-center justify-between pb-4 border-b border-border">
                 <span className="text-xs font-mono text-muted-foreground uppercase">Threat Status</span>
                 {status === "ACTIVE_ATTACK" ? (
                   <Badge variant="destructive" className="animate-pulse gap-1 font-mono text-xs">
@@ -244,18 +244,18 @@ export function ThreatSimulator() {
           </div>
 
           {/* Real-time terminal log viewer */}
-          <div className="flex min-w-0 flex-col rounded-2xl border border-border bg-[#030712] p-3 font-mono text-xs shadow-2xl sm:p-5 lg:col-span-2">
-            <div className="flex min-w-0 items-center justify-between gap-2 border-b border-white/10 pb-3">
-              <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <div className="lg:col-span-2 rounded-2xl border border-border bg-[#030712] p-5 shadow-2xl flex flex-col font-mono text-xs">
+            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-red-500/80" />
                 <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
                 <span className="h-3 w-3 rounded-full bg-green-500/80" />
-                <span className="ml-1 min-w-0 truncate text-[10px] text-white/50 sm:ml-2 sm:text-[11px]">aegion-soc-telemetry-engine://v3.8.4</span>
+                <span className="ml-2 text-white/50 text-[11px]">aegion-soc-telemetry-engine://v3.8.4</span>
               </div>
-              <span className="shrink-0 text-[9px] font-semibold uppercase tracking-wider text-cyan sm:text-[10px]">Live Stream</span>
+              <span className="text-[10px] text-cyan uppercase tracking-wider font-semibold">Live Stream</span>
             </div>
 
-            <div className="max-h-[320px] flex-1 space-y-2.5 overflow-auto py-4 font-mono">
+            <div className="py-4 space-y-2.5 overflow-y-auto max-h-[320px] flex-1 font-mono">
               {logs.map((log, idx) => {
                 const isAlert = log.includes("[ALERT");
                 const isResolved = log.includes("[RESOLVED");
@@ -264,7 +264,7 @@ export function ThreatSimulator() {
                 return (
                   <div
                     key={idx}
-                    className={`break-words leading-relaxed transition-all ${
+                    className={`leading-relaxed transition-all ${
                       isAlert
                         ? "text-red-400 font-semibold"
                         : isResolved
@@ -286,7 +286,7 @@ export function ThreatSimulator() {
               )}
             </div>
 
-            <div className="flex flex-col gap-2 border-t border-white/10 pt-3 text-[11px] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/40">
               <span className="flex items-center gap-1.5">
                 <Cpu className="h-3.5 w-3.5 text-cyan" />
                 <span>Zero-Trust Runtime Active</span>
