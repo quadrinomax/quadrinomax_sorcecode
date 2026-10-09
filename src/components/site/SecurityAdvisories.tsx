@@ -79,7 +79,7 @@ export function SecurityAdvisories() {
   });
 
   return (
-    <div className="panel p-6 sm:p-8 mt-12">
+    <div className="panel mt-8 p-4 sm:mt-12 sm:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
           <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ export function SecurityAdvisories() {
               <button
                 key={sev}
                 onClick={() => setFilter(sev)}
-                className={`rounded-md px-2.5 py-1 transition-colors ${
+                className={`min-h-10 rounded-md px-3 py-2 transition-colors ${
                   filter === sev
                     ? "bg-primary text-primary-foreground font-semibold"
                     : "text-muted-foreground hover:text-foreground"
@@ -119,7 +119,7 @@ export function SecurityAdvisories() {
             variant="outline"
             onClick={() => refetch()}
             disabled={isFetching}
-            className="gap-1.5 border-border text-xs h-8"
+            className="h-10 gap-1.5 border-border text-xs"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin text-cyan" : ""}`} />
             <span className="hidden sm:inline">Refresh</span>
@@ -166,9 +166,9 @@ export function SecurityAdvisories() {
                 {item.details}
               </p>
 
-              <div className="mt-3 flex items-center justify-between pt-3 border-t border-border/40 text-[11px] font-mono text-muted-foreground">
-                <span>Vector: <span className="text-foreground">{item.affectedComponent}</span></span>
-                <span className="text-cyan flex items-center gap-1">
+              <div className="mt-3 flex flex-col gap-2 border-t border-border/40 pt-3 text-[11px] font-mono text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                <span className="min-w-0 break-words">Vector: <span className="text-foreground">{item.affectedComponent}</span></span>
+                <span className="flex shrink-0 items-center gap-1 text-cyan">
                   Enforced at Edge
                 </span>
               </div>

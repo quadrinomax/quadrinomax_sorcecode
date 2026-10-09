@@ -31,13 +31,13 @@ function SectionHead({ eyebrow, title, sub, center }: { eyebrow: string; title: 
   return (
     <Reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 text-3xl font-semibold md:text-5xl">{title}</h2>
-      {sub && <p className="mt-5 text-lg text-muted-foreground">{sub}</p>}
+      <h2 className="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">{title}</h2>
+      {sub && <p className="mt-5 text-base text-muted-foreground sm:text-lg">{sub}</p>}
     </Reveal>
   );
 }
 
-const wrap = "mx-auto w-full max-w-7xl px-6";
+const wrap = "mx-auto w-full max-w-7xl px-4 sm:px-6";
 
 /* ---------- Nav ---------- */
 export function Nav() {
@@ -59,7 +59,7 @@ export function Nav() {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-accent shadow-glow"><ShieldCheck className="h-4 w-4 text-primary-foreground" /></span>
           Aegion
         </a>
-        <nav className="hidden items-center gap-7 text-sm text-muted-foreground lg:flex">
+        <nav className="hidden items-center gap-5 text-sm text-muted-foreground xl:flex 2xl:gap-7">
           <div className="group relative">
             <button className="flex items-center gap-1 transition-colors hover:text-foreground">Solutions <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" /></button>
             <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
@@ -81,28 +81,36 @@ export function Nav() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle Theme"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-card/60 text-muted-foreground transition-all hover:border-primary hover:text-foreground"
+            className="grid h-11 w-11 place-items-center rounded-lg border border-border bg-card/60 text-muted-foreground transition-all hover:border-primary hover:text-foreground"
           >
             {theme === "dark" ? <Sun className="h-4 w-4 text-yellow-400" /> : <Moon className="h-4 w-4 text-primary" />}
           </button>
 
           <button
             onClick={() => openContactModal("General Architecture Review")}
-            className="hidden rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:shadow-glow sm:inline-flex"
+            className="hidden rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:shadow-glow xl:inline-flex"
           >
             Contact Us
           </button>
-          <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
+          <button
+            className="grid h-11 w-11 place-items-center rounded-lg border border-border text-foreground xl:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
       {open && (
-        <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-xl lg:hidden space-y-2">
+        <div id="mobile-navigation" className="max-h-[calc(100dvh-4rem)] space-y-1 overflow-y-auto border-t border-border bg-background/95 px-4 py-3 backdrop-blur-xl sm:px-6 xl:hidden">
           {["Solutions", "Threat Lab", "Industries", "Platform", "Pricing", "Testimonials", "Company", "Advisories"].map((l) => (
             <a
               key={l}
               onClick={() => setOpen(false)}
               href={`/#${l === "Threat Lab" ? "simulator" : l === "Company" ? "about" : l === "Advisories" ? "insights" : l.toLowerCase()}`}
-              className="block py-1.5 text-muted-foreground hover:text-foreground"
+              className="block min-h-11 py-3 text-muted-foreground hover:text-foreground"
             >
               {l}
             </a>
@@ -142,25 +150,25 @@ export function Hero() {
   const { openContactModal } = useContactModal();
 
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-24 md:pt-44 md:pb-36">
+    <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-44 lg:pb-36">
       <div className="absolute inset-0 grid-bg" />
       <NetworkField />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       <div className={`${wrap} relative text-center max-w-4xl mx-auto`}>
         <p className="eyebrow animate-reveal">Cybersecurity / AI-driven security</p>
-        <h1 className="mt-6 text-5xl font-semibold leading-[1.05] animate-reveal md:text-7xl" style={{ animationDelay: "120ms" }}>
+        <h1 className="mt-6 text-[clamp(2.25rem,6vw,4.5rem)] font-semibold leading-[1.05] animate-reveal" style={{ animationDelay: "120ms" }}>
           Defend What Matters.<br /><span className="text-gradient">Secure What Comes Next.</span>
         </h1>
-        <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground animate-reveal" style={{ animationDelay: "240ms" }}>
+        <p className="mt-6 max-w-2xl mx-auto text-base text-muted-foreground animate-reveal sm:text-lg" style={{ animationDelay: "240ms" }}>
           Advanced cybersecurity solutions engineered to protect cloud infrastructure, identities, modern applications and enterprise data from zero-day threats.
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4 animate-reveal" style={{ animationDelay: "360ms" }}>
-          <a href="#solutions" className="group inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3.5 font-medium text-primary-foreground transition-all hover:shadow-glow">
+        <div className="mt-8 flex flex-col justify-center gap-3 animate-reveal sm:mt-10 sm:flex-row sm:gap-4" style={{ animationDelay: "360ms" }}>
+          <a href="#solutions" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 font-medium text-primary-foreground transition-all hover:shadow-glow sm:px-7">
             Explore Solutions <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </a>
           <button
             onClick={() => openContactModal("Cloud & AI Infrastructure Defense")}
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card/60 px-7 py-3.5 font-medium transition-colors hover:border-primary hover:text-foreground"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card/60 px-6 py-3.5 font-medium transition-colors hover:border-primary hover:text-foreground sm:px-7"
           >
             Talk to an Expert
           </button>
@@ -216,22 +224,22 @@ export function Landscape() {
   ];
   const steps = ["Detect", "Analyze", "Respond", "Recover"];
   return (
-    <section className="py-28">
+    <section className="py-16 sm:py-20 lg:py-28">
       <div className={wrap}>
         <SectionHead eyebrow="The threat landscape" title="Modern organizations face increasingly complex digital threats." />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:mt-12 sm:grid-cols-2 xl:grid-cols-4">
           {threats.map((x, i) => (
             <Reveal key={x.n} delay={i * 100} className="bg-background p-8">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-sm text-muted-foreground">{x.n}</span>
                 <x.i className="h-5 w-5 text-destructive/80" />
               </div>
-              <h3 className="mt-10 text-xl font-semibold">{x.t}</h3>
+              <h3 className="mt-7 text-xl font-semibold sm:mt-10">{x.t}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{x.d}</p>
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-24 text-center">
+        <Reveal className="mt-16 text-center sm:mt-20">
           <p className="eyebrow">We help you stay ahead</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:gap-6">
             {steps.map((s, i) => (
@@ -250,10 +258,10 @@ export function Landscape() {
 /* ---------- Solutions ---------- */
 export function Solutions() {
   return (
-    <section id="solutions" className="bg-surface/50 py-28">
+    <section id="solutions" className="bg-surface/50 py-16 sm:py-20 lg:py-28">
       <div className={wrap}>
         <SectionHead eyebrow="Our solutions" title="End-to-end protection, engineered for scale." sub="Six disciplines, one coordinated defense — designed around how modern infrastructure actually works." />
-        <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {securitySolutions.map((s, i) => (
             <Reveal key={s.slug} delay={i * 80}>
               <Link to="/solutions/$slug" params={{ slug: s.slug }} className="group relative block h-full overflow-hidden rounded-xl border border-border bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow">
@@ -287,11 +295,11 @@ export function Architecture() {
   );
   const paths = ["M400 62 V128", "M400 172 V210 H160 V258", "M400 172 V258", "M400 172 V210 H640 V258", "M160 302 V350 H400 V388", "M400 302 V388", "M640 302 V350 H400 V388", "M400 432 V488"];
   return (
-    <section id="platform" className="py-28">
+    <section id="platform" className="py-16 sm:py-20 lg:py-28">
       <div className={wrap}>
         <SectionHead center eyebrow="Security architecture" title={<>Every layer, <span className="text-gradient">connected.</span></>} sub="Traffic is inspected at the edge, correlated across endpoints, cloud and network, and resolved by our SOC in real time." />
-        <Reveal className="mt-16">
-          <div className="panel relative mx-auto max-w-4xl overflow-hidden p-6 md:p-10">
+        <Reveal className="mt-10 sm:mt-14">
+          <div className="panel relative mx-auto max-w-4xl overflow-hidden p-3 sm:p-6 md:p-10">
             <div className="absolute inset-0 grid-bg opacity-60" />
             <svg viewBox="0 0 800 540" className="relative w-full">
               {paths.map((d, i) => (
@@ -321,23 +329,23 @@ export function Architecture() {
 /* ---------- SOC Dashboard ---------- */
 export function Dashboard() {
   return (
-    <section className="bg-surface/50 py-28">
-      <div className={`${wrap} grid items-center gap-16 lg:grid-cols-[1fr_1.3fr]`}>
+    <section className="bg-surface/50 py-16 sm:py-20 lg:py-28">
+      <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16`}>
         <SectionHead eyebrow="Security operations" title="Full visibility. Zero guesswork." sub="Our analysts and detection engine work from a single source of truth — correlating millions of signals into a handful of actionable decisions." />
         <Reveal>
-          <div className="panel relative overflow-hidden p-6 shadow-glow md:p-8">
+          <div className="panel relative overflow-hidden p-4 shadow-glow sm:p-6 md:p-8">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary/10 to-transparent animate-scan" />
-            <div className="flex items-center justify-between border-b border-border pb-5">
+            <div className="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground">SECURITY OPERATIONS CENTER</p>
               <span className="flex items-center gap-2 rounded-full border border-success/40 bg-success/10 px-3 py-1 font-mono text-xs text-success">
                 <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse-dot" /> THREAT LEVEL · LOW
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-4 py-6">
+            <div className="grid grid-cols-3 gap-2 py-5 sm:gap-4 sm:py-6">
               {[["Threats", "128", "text-foreground"], ["Incidents", "04", "text-warning"], ["Assets", "8,421", "text-foreground"]].map(([l, v, c]) => (
-                <div key={l} className="rounded-lg border border-border bg-background/50 p-4">
-                  <p className="text-xs text-muted-foreground">{l}</p>
-                  <p className={`mt-2 font-display text-3xl font-semibold ${c}`}>{v}</p>
+                <div key={l} className="min-w-0 rounded-lg border border-border bg-background/50 p-2.5 sm:p-4">
+                  <p className="text-[11px] text-muted-foreground sm:text-xs">{l}</p>
+                  <p className={`mt-2 font-display text-xl font-semibold sm:text-2xl lg:text-3xl ${c}`}>{v}</p>
                 </div>
               ))}
             </div>
@@ -374,15 +382,15 @@ const inds: [string, string][] = [
 export function Industries() {
   const [a, setA] = useState(0);
   return (
-    <section id="industries" className="py-28">
+    <section id="industries" className="py-16 sm:py-20 lg:py-28">
       <div className={wrap}>
         <SectionHead eyebrow="Industries we protect" title="Security shaped to your sector." />
-        <div className="mt-12 flex gap-2 overflow-x-auto pb-2">
+        <div className="mt-8 flex snap-x gap-2 overflow-x-auto pb-3 sm:mt-10">
           {inds.map(([n], i) => (
-            <button key={n} onClick={() => setA(i)} className={`shrink-0 rounded-full border px-5 py-2.5 text-sm transition-all ${a === i ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}>{n}</button>
+            <button key={n} onClick={() => setA(i)} className={`shrink-0 snap-start rounded-full border px-4 py-2.5 text-sm transition-all sm:px-5 ${a === i ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}>{n}</button>
           ))}
         </div>
-        <div key={a} className="panel mt-8 grid gap-8 p-10 animate-reveal md:grid-cols-[1fr_auto] md:items-end">
+        <div key={a} className="panel mt-6 grid gap-6 p-5 animate-reveal sm:mt-8 sm:p-8 md:grid-cols-[1fr_auto] md:items-end md:p-10">
           <div>
             <span className="font-mono text-sm text-muted-foreground">0{a + 1} / 0{inds.length}</span>
             <h3 className="mt-4 text-3xl font-semibold md:text-4xl">{inds[a]![0]}</h3>
@@ -420,11 +428,11 @@ export function Metrics() {
     { v: 6, s: "", l: "Integrated Security Disciplines" },
   ];
   return (
-    <section className="border-y border-border bg-surface/50 py-24">
-      <div className={`${wrap} grid gap-10 md:grid-cols-4`}>
+    <section className="border-y border-border bg-surface/50 py-14 sm:py-20 lg:py-24">
+      <div className={`${wrap} grid gap-7 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4`}>
         {m.map((x, i) => (
           <Reveal key={x.l} delay={i * 100} className="border-l border-primary/40 pl-6">
-            <p className="font-display text-5xl font-semibold text-gradient md:text-6xl"><Count to={x.v} suffix={x.s} decimals={x.d ?? 0} /></p>
+            <p className="font-display text-4xl font-semibold text-gradient sm:text-5xl md:text-6xl"><Count to={x.v} suffix={x.s} decimals={x.d ?? 0} /></p>
             <p className="mt-3 text-muted-foreground">{x.l}</p>
           </Reveal>
         ))}
@@ -450,8 +458,8 @@ export function Ecosystem() {
   ] as const;
 
   return (
-    <section className="py-28">
-      <div className={`${wrap} grid gap-16 lg:grid-cols-2`}>
+    <section className="py-16 sm:py-20 lg:py-28">
+      <div className={`${wrap} grid gap-10 lg:grid-cols-2 lg:gap-16`}>
         <div>
           <SectionHead eyebrow="Security ecosystem" title="Built on the platforms you trust." />
           <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
@@ -487,7 +495,7 @@ export function CaseStudies() {
     { s: "Healthcare", t: "Zero-trust rollout across 40 clinical sites", r: "Unified identity layer" },
   ];
   return (
-    <section className="bg-surface/50 py-28">
+    <section className="bg-surface/50 py-16 sm:py-20 lg:py-28">
       <div className={wrap}>
         <SectionHead eyebrow="Case studies" title="Proof, not promises." />
         <div className="mt-14 grid gap-5 md:grid-cols-2">
@@ -533,7 +541,7 @@ export function Testimonials() {
   ];
 
   return (
-    <section id="testimonials" className="py-28">
+    <section id="testimonials" className="py-16 sm:py-20 lg:py-28">
       <div className={wrap}>
         <SectionHead eyebrow="Customer stories" title="Trusted by teams that cannot afford guesswork." sub="From growth-stage companies to regulated enterprises, we help security leaders move faster with confidence." />
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -587,7 +595,7 @@ export function Pricing() {
   ];
 
   return (
-    <section id="pricing" className="bg-surface/50 py-28">
+    <section id="pricing" className="bg-surface/50 py-16 sm:py-20 lg:py-28">
       <div className={wrap}>
         <SectionHead eyebrow="Simple pricing" title="Choose the coverage model that matches your risk posture." sub="Clear plans, real outcomes, and room to expand as your environment grows." />
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -627,7 +635,7 @@ export function Insights() {
     ["Research", "Our latest security research"],
   ];
   return (
-    <section id="insights" className="py-28">
+    <section id="insights" className="py-16 sm:py-20 lg:py-28">
       <div className={wrap}>
         <SectionHead eyebrow="Security insights" title="Intelligence you can act on." />
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -654,11 +662,11 @@ export function Insights() {
 /* ---------- About ---------- */
 export function About() {
   return (
-    <section id="about" className="bg-surface/50 py-28">
-      <div className={`${wrap} grid gap-16 lg:grid-cols-2`}>
+    <section id="about" className="bg-surface/50 py-16 sm:py-20 lg:py-28">
+      <div className={`${wrap} grid gap-10 lg:grid-cols-2 lg:gap-16`}>
         <Reveal>
           <p className="eyebrow">About us</p>
-          <h2 className="mt-4 text-4xl font-semibold md:text-5xl">Security is not a feature.<br /><span className="text-gradient">It's the foundation.</span></h2>
+          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">Security is not a feature.<br /><span className="text-gradient">It's the foundation.</span></h2>
           <p className="mt-6 max-w-lg text-lg text-muted-foreground">We help organizations build resilient digital environments through intelligence-led defense, engineering rigor and round-the-clock vigilance.</p>
           <a href="#contact" className="group mt-8 inline-flex items-center gap-2 font-medium text-cyan">Our Story <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
         </Reveal>
@@ -680,7 +688,7 @@ export function CTA() {
   const { openContactModal } = useContactModal();
 
   return (
-    <section id="contact" className="relative overflow-hidden py-32">
+    <section id="contact" className="relative overflow-hidden py-20 sm:py-24 lg:py-32">
       <div className="absolute inset-0 grid-bg" />
       <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl" />
       <Reveal className={`${wrap} relative text-center`}>
@@ -708,7 +716,7 @@ export function Footer() {
   ];
   return (
     <footer className="border-t border-border bg-surface py-16">
-      <div className={`${wrap} grid gap-12 md:grid-cols-[1.5fr_repeat(4,1fr)]`}>
+      <div className={`${wrap} grid gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-12 xl:grid-cols-[1.5fr_repeat(4,1fr)]`}>
         <div>
           <div className="flex items-center gap-2 font-display text-lg font-semibold">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-accent"><ShieldCheck className="h-4 w-4 text-primary-foreground" /></span>Aegion
@@ -748,7 +756,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className={`${wrap} mt-12 border-t border-border pt-8 text-sm text-muted-foreground`}>© 2026 Aegion. All rights reserved.</div>
+      <div className={`${wrap} mt-10 border-t border-border pt-6 text-sm text-muted-foreground sm:mt-12 sm:pt-8`}>© 2026 Aegion. All rights reserved.</div>
     </footer>
   );
 }
