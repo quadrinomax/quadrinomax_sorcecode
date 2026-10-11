@@ -372,21 +372,34 @@ const inds: [string, string][] = [
 export function Industries() {
   const [a, setA] = useState(0);
   return (
-    <section id="industries" className="py-28">
+    <section id="industries" className="py-16 md:py-28">
       <div className={wrap}>
         <SectionHead eyebrow="Industries we protect" title="Security shaped to your sector." />
-        <div className="mt-12 flex gap-2 overflow-x-auto pb-2">
+        <div className="mt-8 grid grid-cols-2 gap-2 sm:mt-12 sm:flex sm:flex-wrap">
           {inds.map(([n], i) => (
-            <button key={n} onClick={() => setA(i)} className={`shrink-0 rounded-full border px-5 py-2.5 text-sm transition-all ${a === i ? "border-primary bg-primary/15 text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}>{n}</button>
+            <button
+              key={n}
+              onClick={() => setA(i)}
+              aria-pressed={a === i}
+              className={`min-w-0 rounded-full border px-3 py-3 text-center text-xs leading-tight transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:shrink-0 sm:px-5 sm:py-2.5 sm:text-sm ${a === i ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}
+            >
+              {n}
+            </button>
           ))}
         </div>
-        <div key={a} className="panel mt-8 grid gap-8 p-10 animate-reveal md:grid-cols-[1fr_auto] md:items-end">
+        <div key={a} className="panel mt-5 grid gap-6 p-5 animate-reveal sm:mt-8 sm:gap-8 sm:p-8 md:grid-cols-[1fr_auto] md:items-end md:p-10">
           <div>
-            <span className="font-mono text-sm text-muted-foreground">0{a + 1} / 0{inds.length}</span>
-            <h3 className="mt-4 text-3xl font-semibold md:text-4xl">{inds[a]![0]}</h3>
-            <p className="mt-4 max-w-xl text-lg text-muted-foreground">{inds[a]![1]}</p>
+            <span className="font-mono text-xs text-muted-foreground sm:text-sm">0{a + 1} / 0{inds.length}</span>
+            <h3 className="mt-3 text-2xl font-semibold sm:mt-4 sm:text-3xl md:text-4xl">{inds[a]![0]}</h3>
+            <p className="mt-3 max-w-xl text-base text-muted-foreground sm:mt-4 sm:text-lg">{inds[a]![1]}</p>
           </div>
-          <a href="#contact" className="group inline-flex items-center gap-2 font-medium text-cyan">Explore {inds[a]![0].split(" ")[0]} Security <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
+          <a
+            href="#contact"
+            className="group inline-flex w-full items-center justify-between gap-2 border-t border-border pt-4 font-medium text-primary transition-colors hover:text-primary-light sm:pt-5 md:w-auto md:justify-start md:border-0 md:pt-0"
+          >
+            Explore {inds[a]![0].split(" ")[0]} Security
+            <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+          </a>
         </div>
       </div>
     </section>
