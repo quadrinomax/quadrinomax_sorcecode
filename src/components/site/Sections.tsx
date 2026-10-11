@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowRight, ArrowUpRight, Cloud, ShieldCheck,
+  ArrowRight, ArrowUpRight, Cloud,
   Lock, Fingerprint, Database, ChevronDown, Menu, X, Github, Linkedin, Twitter,
-  Sun, Moon,
 } from "lucide-react";
-import { useTheme } from "@/lib/theme";
 import { useContactModal } from "@/components/site/ContactModal";
 import { SecurityAdvisories } from "@/components/site/SecurityAdvisories";
 import { securitySolutions } from "@/lib/solutions";
@@ -43,7 +41,6 @@ const wrap = "mx-auto w-full max-w-7xl px-6";
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const { openContactModal } = useContactModal();
 
   useEffect(() => {
@@ -53,17 +50,20 @@ export function Nav() {
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-border bg-background/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 bg-primary text-white transition-all duration-300 ${scrolled ? "border-b border-primary-light shadow-lg" : "border-b border-transparent"}`}>
       <div className={`${wrap} flex h-16 items-center justify-between`}>
         <a href="/#top" className="flex items-center gap-2 font-display text-lg font-semibold">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-accent shadow-glow"><ShieldCheck className="h-4 w-4 text-primary-foreground" /></span>
-          Aegion
+          <img
+            src="/quadrinomax-logo.png"
+            alt="Quadrinomax Security"
+            className="h-10 w-auto rounded-md bg-background p-1"
+          />
         </a>
-        <nav className="hidden items-center gap-7 text-sm text-muted-foreground lg:flex">
+        <nav className="hidden items-center gap-7 text-sm text-white/75 lg:flex">
           <div className="group relative">
-            <button className="flex items-center gap-1 transition-colors hover:text-foreground">Solutions <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" /></button>
+            <button className="flex items-center gap-1 transition-colors hover:text-white">Solutions <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" /></button>
             <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-              <div className="panel w-64 p-2">
+              <div className="panel w-64 p-2 text-foreground">
                 {securitySolutions.map((solution) => (
                   <Link key={solution.slug} to="/solutions/$slug" params={{ slug: solution.slug }} className="block rounded-md px-3 py-2 hover:bg-accent hover:text-foreground">
                     {solution.title}
@@ -73,43 +73,34 @@ export function Nav() {
             </div>
           </div>
           {[["Threat Lab", "/#simulator"], ["Industries", "/#industries"], ["Platform", "/#platform"], ["Pricing", "/#pricing"], ["Testimonials", "/#testimonials"], ["Company", "/#about"], ["Advisories", "/#insights"]].map(([l, h]) => (
-            <a key={l} href={h} className="transition-colors hover:text-foreground">{l}</a>
+            <a key={l} href={h} className="transition-colors hover:text-white">{l}</a>
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          {/* Dark / Light Mode Switcher */}
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle Theme"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-card/60 text-muted-foreground transition-all hover:border-primary hover:text-foreground"
-          >
-            {theme === "dark" ? <Sun className="h-4 w-4 text-yellow-400" /> : <Moon className="h-4 w-4 text-primary" />}
-          </button>
-
           <button
             onClick={() => openContactModal("General Architecture Review")}
-            className="hidden rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:shadow-glow sm:inline-flex"
+            className="hidden rounded-lg bg-primary-light px-4 py-2 text-sm font-medium text-white transition-all hover:bg-white hover:text-primary sm:inline-flex"
           >
             Contact Us
           </button>
-          <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
+          <button className="text-white lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
         </div>
       </div>
       {open && (
-        <div className="border-t border-border bg-background/95 px-6 py-4 backdrop-blur-xl lg:hidden space-y-2">
+        <div className="space-y-2 border-t border-primary-light bg-primary px-6 py-4 text-white backdrop-blur-xl lg:hidden">
           {["Solutions", "Threat Lab", "Industries", "Platform", "Pricing", "Testimonials", "Company", "Advisories"].map((l) => (
             <a
               key={l}
               onClick={() => setOpen(false)}
               href={`/#${l === "Threat Lab" ? "simulator" : l === "Company" ? "about" : l === "Advisories" ? "insights" : l.toLowerCase()}`}
-              className="block py-1.5 text-muted-foreground hover:text-foreground"
+              className="block py-1.5 text-white/80 hover:text-white"
             >
               {l}
             </a>
           ))}
           <button
             onClick={() => { setOpen(false); openContactModal("Mobile Menu Consultation"); }}
-            className="mt-3 w-full rounded-lg bg-primary py-2 text-center text-sm font-medium text-primary-foreground"
+            className="mt-3 w-full rounded-lg bg-primary-light py-2 text-center text-sm font-medium text-white"
           >
             Contact Security Expert
           </button>
@@ -172,14 +163,13 @@ export function Hero() {
 
 /* ---------- Trust ---------- */
 export function Trust() {
-  const { theme } = useTheme();
   const integrations = [
     { name: "AWS", src: "/logos/AWS.svg", crop: false },
     { name: "Microsoft Azure", src: "/logos/Microsoft_Azure.svg", crop: false },
     { name: "Google Cloud", src: "/logos/Google-Cloud.png", crop: true },
     {
       name: "CrowdStrike",
-      src: theme === "dark" ? "/logos/crowdstrike-dark.svg" : "/logos/crowdstrike-light.svg",
+      src: "/logos/crowdstrike-light.svg",
       crop: true,
     },
     { name: "Cloudflare", src: "/logos/Cloudflare.svg", crop: false },
@@ -443,18 +433,13 @@ export function Metrics() {
 
 /* ---------- Ecosystem ---------- */
 export function Ecosystem() {
-  const { theme } = useTheme();
   const platforms = [
-    { name: "AWS", src: "/logos/AWS.svg", darkModeWhite: true },
-    { name: "Microsoft", src: "/logos/Microsoft.svg", darkModeWhite: true },
-    {
-      name: "CrowdStrike",
-      src: theme === "dark" ? "/logos/crowdstrike-dark.svg" : "/logos/crowdstrike-light.svg",
-      darkModeWhite: false,
-    },
-    { name: "Cloudflare", src: "/logos/Cloudflare.svg", darkModeWhite: true },
-    { name: "Cisco", src: "/logos/Cisco.svg", darkModeWhite: true },
-    { name: "Fortinet", src: "/logos/Fortinet.svg", darkModeWhite: true },
+    { name: "AWS", src: "/logos/AWS.svg" },
+    { name: "Microsoft", src: "/logos/Microsoft.svg" },
+    { name: "CrowdStrike", src: "/logos/crowdstrike-light.svg" },
+    { name: "Cloudflare", src: "/logos/Cloudflare.svg" },
+    { name: "Cisco", src: "/logos/Cisco.svg" },
+    { name: "Fortinet", src: "/logos/Fortinet.svg" },
   ] as const;
 
   return (
@@ -468,7 +453,7 @@ export function Ecosystem() {
                 <img
                   src={platform.src}
                   alt={platform.name}
-                  className={`h-10 w-28 object-contain ${theme === "dark" && platform.darkModeWhite ? "brightness-0 invert" : ""}`}
+                  className="h-10 w-28 object-contain"
                 />
               </div>
             ))}
@@ -521,7 +506,7 @@ export function CaseStudies() {
 export function Testimonials() {
   const quotes = [
     {
-      quote: "Aegion gave us a single operational view across cloud, identity, and endpoint security. We cut incident response time by 58% in one quarter.",
+      quote: "Quadrinomax gave us a single operational view across cloud, identity, and endpoint security. We cut incident response time by 58% in one quarter.",
       name: "Nadia Brooks",
       role: "CISO, Northstar Health",
       score: "4.9/5 customer rating",
@@ -715,23 +700,27 @@ export function Footer() {
     ["Legal", ["Privacy", "Terms", "Security"]],
   ];
   return (
-    <footer className="border-t border-border bg-surface py-16">
+    <footer className="border-t border-white/20 bg-primary py-16 text-white">
       <div className={`${wrap} grid gap-12 md:grid-cols-[1.5fr_repeat(4,1fr)]`}>
         <div>
           <div className="flex items-center gap-2 font-display text-lg font-semibold">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-accent"><ShieldCheck className="h-4 w-4 text-primary-foreground" /></span>Aegion
+            <img
+              src="/quadrinomax-logo.png"
+              alt="Quadrinomax Security"
+              className="h-12 w-auto rounded-md bg-background p-1"
+            />
           </div>
-          <p className="mt-4 max-w-xs text-sm text-muted-foreground">Protecting organizations in an evolving digital world.</p>
-          <div className="mt-6 flex gap-4 text-muted-foreground">
-            <a href="#" aria-label="LinkedIn" className="hover:text-foreground"><Linkedin className="h-5 w-5" /></a>
-            <a href="#" aria-label="X" className="hover:text-foreground"><Twitter className="h-5 w-5" /></a>
-            <a href="#" aria-label="GitHub" className="hover:text-foreground"><Github className="h-5 w-5" /></a>
+          <p className="mt-4 max-w-xs text-sm text-white/75">Protecting organizations in an evolving digital world.</p>
+          <div className="mt-6 flex gap-4 text-white/75">
+            <a href="#" aria-label="LinkedIn" className="hover:text-white"><Linkedin className="h-5 w-5" /></a>
+            <a href="#" aria-label="X" className="hover:text-white"><Twitter className="h-5 w-5" /></a>
+            <a href="#" aria-label="GitHub" className="hover:text-white"><Github className="h-5 w-5" /></a>
           </div>
         </div>
         {cols.map(([h, ls]) => (
           <div key={h}>
-            <p className="text-sm font-semibold">{h}</p>
-            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+            <p className="text-sm font-semibold text-white">{h}</p>
+            <ul className="mt-4 space-y-2 text-sm text-white/75">
               {ls.map((l) => {
                 const solution = securitySolutions.find(
                   (item) => item.title === l || (l === "SOC" && item.slug === "security-operations"),
@@ -742,12 +731,12 @@ export function Footer() {
                       <Link
                         to="/solutions/$slug"
                         params={{ slug: solution.slug }}
-                        className="hover:text-foreground"
+                        className="hover:text-white"
                       >
                         {l}
                       </Link>
                     ) : (
-                      <a href="#" className="hover:text-foreground">{l}</a>
+                      <a href="#" className="hover:text-white">{l}</a>
                     )}
                   </li>
                 );
@@ -756,7 +745,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className={`${wrap} mt-12 border-t border-border pt-8 text-sm text-muted-foreground`}>© 2026 Aegion. All rights reserved.</div>
+      <div className={`${wrap} mt-12 border-t border-white/20 pt-8 text-sm text-white/70`}>© 2026 Quadrinomax Security. All rights reserved.</div>
     </footer>
   );
 }

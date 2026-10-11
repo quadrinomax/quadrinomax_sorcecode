@@ -8,9 +8,9 @@ import { ThreatSimulator } from "@/components/site/ThreatSimulator";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aegion — Defend What Matters. Secure What Comes Next." },
+      { title: "Quadrinomax Security — Defend What Matters. Secure What Comes Next." },
       { name: "description", content: "AI-driven cybersecurity protecting infrastructure, identities, applications and data with 24/7 security operations." },
-      { property: "og:title", content: "Aegion — Cybersecurity Intelligence" },
+      { property: "og:title", content: "Quadrinomax Security — Cybersecurity Intelligence" },
       { property: "og:description", content: "Advanced, AI-driven cybersecurity for modern organizations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -63,7 +63,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
     setFormData({ name: "", email: "", company: "", message: "" });
 
     toast.success("Security Review Requested!", {
-      description: "An Aegion senior cybersecurity architect will reach out within 15 minutes.",
+      description: "A Quadrinomax senior cybersecurity architect will reach out within 15 minutes.",
       duration: 6000,
     });
   };
@@ -78,13 +78,13 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary/20 text-primary">
                 <ShieldCheck className="h-4 w-4 text-cyan" />
               </span>
-              <p className="eyebrow text-xs">Aegion Advisory</p>
+              <p className="eyebrow text-xs">Quadrinomax Advisory</p>
             </div>
             <DialogTitle className="font-display text-2xl font-bold tracking-tight">
               Schedule Security Architecture Review
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
-              Connect with an Aegion principal security engineer for a live architecture audit & custom threat surface review.
+              Connect with a Quadrinomax principal security engineer for a live architecture audit & custom threat surface review.
             </DialogDescription>
           </DialogHeader>
 

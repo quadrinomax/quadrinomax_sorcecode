@@ -29,9 +29,9 @@ const ATTACK_VECTORS: AttackVector[] = [
       "[SYS   13:41:05] Latency degrading: p99 rose from 18ms to 4,210ms.",
     ],
     mitigationLogs: [
-      "[AEGION-AI 13:41:06] Initiating eBPF kernel-level synthetic request filtering...",
-      "[AEGION-AI 13:41:07] Cryptographic challenge injected into suspicious TCP handshakes.",
-      "[AEGION-AI 13:41:08] 99.87% of malicious bot traffic dropped at edge edge-node-04.",
+      "[QUADRINOMAX-AI 13:41:06] Initiating eBPF kernel-level synthetic request filtering...",
+      "[QUADRINOMAX-AI 13:41:07] Cryptographic challenge injected into suspicious TCP handshakes.",
+      "[QUADRINOMAX-AI 13:41:08] 99.87% of malicious bot traffic dropped at edge edge-node-04.",
       "[RESOLVED  13:41:09] API cluster stabilized. p99 returned to 19ms. Zero legitimate drops.",
     ],
   },
@@ -48,9 +48,9 @@ const ATTACK_VECTORS: AttackVector[] = [
       "[WARN  13:41:14] Unauthorized table schema enumeration query executed.",
     ],
     mitigationLogs: [
-      "[AEGION-AI 13:41:15] Neural WAF intercepted unrecognized AST syntax pattern.",
-      "[AEGION-AI 13:41:16] Active database connection terminated; IP placed in global quarantine.",
-      "[AEGION-AI 13:41:17] Automated virtual patch applied across all API endpoints.",
+      "[QUADRINOMAX-AI 13:41:15] Neural WAF intercepted unrecognized AST syntax pattern.",
+      "[QUADRINOMAX-AI 13:41:16] Active database connection terminated; IP placed in global quarantine.",
+      "[QUADRINOMAX-AI 13:41:17] Automated virtual patch applied across all API endpoints.",
       "[RESOLVED  13:41:18] Threat quarantined. 0 rows exfiltrated. Virtual rule distributed to 42 POPs.",
     ],
   },
@@ -67,9 +67,9 @@ const ATTACK_VECTORS: AttackVector[] = [
       "[WARN  13:41:22] Canary honeypot file '/var/data/.secret_vault' accessed.",
     ],
     mitigationLogs: [
-      "[AEGION-AI 13:41:23] Honeypot trigger tripped! Immediate zero-trust microsegmentation engaged.",
-      "[AEGION-AI 13:41:24] Pod 'prod-worker-08' network access severed; memory snapshot dumped to sandbox.",
-      "[AEGION-AI 13:41:25] Revoked compromised IAM session across all cloud regions in 120ms.",
+      "[QUADRINOMAX-AI 13:41:23] Honeypot trigger tripped! Immediate zero-trust microsegmentation engaged.",
+      "[QUADRINOMAX-AI 13:41:24] Pod 'prod-worker-08' network access severed; memory snapshot dumped to sandbox.",
+      "[QUADRINOMAX-AI 13:41:25] Revoked compromised IAM session across all cloud regions in 120ms.",
       "[RESOLVED  13:41:26] Lateral movement halted. Host remediated from golden image backup.",
     ],
   },
@@ -86,9 +86,9 @@ const ATTACK_VECTORS: AttackVector[] = [
       "[WARN  13:41:32] Attempted access to privileged treasury wire transfer portal.",
     ],
     mitigationLogs: [
-      "[AEGION-AI 13:41:33] Contextual risk engine flagged impossible travel velocity (London -> Singapore in 12m).",
-      "[AEGION-AI 13:41:34] Step-up hardware FIDO2 key challenge enforced; attacker failed attestation.",
-      "[AEGION-AI 13:41:35] Session invalidated; SOC security team notified via encrypted webhook.",
+      "[QUADRINOMAX-AI 13:41:33] Contextual risk engine flagged impossible travel velocity (London -> Singapore in 12m).",
+      "[QUADRINOMAX-AI 13:41:34] Step-up hardware FIDO2 key challenge enforced; attacker failed attestation.",
+      "[QUADRINOMAX-AI 13:41:35] Session invalidated; SOC security team notified via encrypted webhook.",
       "[RESOLVED  13:41:36] Account protected. Impersonation vector neutralized without executive disruption.",
     ],
   },
@@ -138,7 +138,7 @@ export function ThreatSimulator() {
             Simulate a Real-Time Cyberattack
           </h2>
           <p className="mt-4 text-base text-muted-foreground">
-            Experience how Aegion's autonomous AI defense engine detects, isolates, and neutralizes advanced persistent threats in milliseconds.
+            Experience how Quadrinomax's autonomous AI defense engine detects, isolates, and neutralizes advanced persistent threats in milliseconds.
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export function ThreatSimulator() {
               onClick={() => setSelectedVector(vec)}
               className={`flex items-center gap-2.5 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-medium transition-all ${
                 selectedVector.id === vec.id
-                  ? "border-primary bg-primary/10 text-primary-foreground shadow-glow"
+                  ? "border-primary bg-primary text-primary-foreground shadow-glow"
                   : "border-border bg-card/40 text-muted-foreground hover:border-border/80 hover:text-foreground"
               }`}
             >
@@ -223,7 +223,7 @@ export function ThreatSimulator() {
                   className="w-full gap-2 bg-gradient-accent text-white font-medium hover:opacity-95 shadow-glow"
                 >
                   <Play className="h-4 w-4 fill-white" />
-                  <span>Deploy Aegion AI Mitigation</span>
+                  <span>Deploy Quadrinomax AI Mitigation</span>
                 </Button>
               ) : status === "MITIGATING" ? (
                 <Button disabled className="w-full gap-2">
@@ -244,22 +244,22 @@ export function ThreatSimulator() {
           </div>
 
           {/* Real-time terminal log viewer */}
-          <div className="lg:col-span-2 rounded-2xl border border-border bg-[#030712] p-5 shadow-2xl flex flex-col font-mono text-xs">
+          <div className="lg:col-span-2 rounded-2xl border border-primary-light bg-primary p-5 text-white shadow-2xl flex flex-col font-mono text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-red-500/80" />
                 <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
                 <span className="h-3 w-3 rounded-full bg-green-500/80" />
-                <span className="ml-2 text-white/50 text-[11px]">aegion-soc-telemetry-engine://v3.8.4</span>
+                <span className="ml-2 text-white/70 text-[11px]">quadrinomax-soc-telemetry-engine://v3.8.4</span>
               </div>
-              <span className="text-[10px] text-cyan uppercase tracking-wider font-semibold">Live Stream</span>
+              <span className="text-[10px] text-secondary uppercase tracking-wider font-semibold">Live Stream</span>
             </div>
 
             <div className="py-4 space-y-2.5 overflow-y-auto max-h-[320px] flex-1 font-mono">
               {logs.map((log, idx) => {
                 const isAlert = log.includes("[ALERT");
                 const isResolved = log.includes("[RESOLVED");
-                const isAi = log.includes("[AEGION-AI");
+                const isAi = log.includes("[QUADRINOMAX-AI");
 
                 return (
                   <div
@@ -270,8 +270,8 @@ export function ThreatSimulator() {
                         : isResolved
                         ? "text-emerald-400 font-semibold bg-emerald-500/10 p-1.5 rounded"
                         : isAi
-                        ? "text-cyan"
-                        : "text-slate-300"
+                        ? "text-secondary"
+                        : "text-white/75"
                     }`}
                   >
                     {log}
@@ -286,9 +286,9 @@ export function ThreatSimulator() {
               )}
             </div>
 
-            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/40">
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/70">
               <span className="flex items-center gap-1.5">
-                <Cpu className="h-3.5 w-3.5 text-cyan" />
+                <Cpu className="h-3.5 w-3.5 text-secondary" />
                 <span>Zero-Trust Runtime Active</span>
               </span>
               <span>Buffer: {logs.length} telemetry records</span>

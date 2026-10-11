@@ -92,7 +92,7 @@ export function SecurityAdvisories() {
             Global Zero-Day & CVE Vulnerability Stream
           </h3>
           <p className="text-sm text-muted-foreground mt-1">
-            Live feeds continuously monitored and pre-mitigated across all Aegion-protected clusters.
+            Live feeds continuously monitored and pre-mitigated across all Quadrinomax-protected clusters.
           </p>
         </div>
 

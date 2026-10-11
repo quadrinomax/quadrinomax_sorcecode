@@ -9,10 +9,14 @@ export const Route = createFileRoute("/solutions/$slug")({
     const solution = securitySolutions.find((item) => item.slug === params.slug);
     return {
       meta: [
-        { title: solution ? `${solution.title} — Aegion` : "Security Solutions — Aegion" },
+        {
+          title: solution
+            ? `${solution.title} — Quadrinomax Security`
+            : "Security Solutions — Quadrinomax Security",
+        },
         {
           name: "description",
-          content: solution?.description ?? "Explore Aegion cybersecurity services.",
+          content: solution?.description ?? "Explore Quadrinomax Security services.",
         },
       ],
     };
@@ -51,7 +55,7 @@ function SolutionPage() {
               <span className="grid h-14 w-14 place-items-center rounded-2xl border border-primary/30 bg-primary/10">
                 <Icon className="h-7 w-7 text-primary" />
               </span>
-              <p className="eyebrow mt-8">Aegion security solutions</p>
+              <p className="eyebrow mt-8">Quadrinomax Security solutions</p>
               <h1 className="mt-4 text-4xl font-semibold md:text-6xl">{solution.title}</h1>
               <p className="mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
                 {solution.description} {solution.overview}

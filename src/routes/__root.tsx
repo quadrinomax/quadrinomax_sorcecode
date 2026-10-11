@@ -18,7 +18,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   }
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aegion — Cybersecurity Intelligence" },
+      { title: "Quadrinomax Security — Cybersecurity Intelligence" },
       { name: "description", content: "AI-driven cybersecurity for infrastructure, identities, applications and data." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/quadrinomax-icon.png", type: "image/png" },
     ],
   }),
   component: RootComponent,
@@ -113,7 +113,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-import { ThemeProvider } from "@/lib/theme";
 import { ContactModalProvider } from "@/components/site/ContactModal";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -123,13 +122,11 @@ function RootComponent() {
   return (
     <RootDocument>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <ContactModalProvider>
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-            <Outlet />
-            <Toaster position="top-right" richColors />
-          </ContactModalProvider>
-        </ThemeProvider>
+        <ContactModalProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <Toaster position="top-right" richColors />
+        </ContactModalProvider>
       </QueryClientProvider>
     </RootDocument>
   );
