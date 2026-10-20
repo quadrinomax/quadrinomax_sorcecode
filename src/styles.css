@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 
 @theme inline {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Lato", "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -36,7 +36,7 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --background: #f3f1ee;
   --surface: #f3f1ee;
   --card: #ffffff;
@@ -51,20 +51,19 @@
   --secondary: #a79d96;
   --secondary-foreground: #002147;
   --muted: #f3f1ee;
-  --muted-foreground: #122f53;
+  --muted-foreground: #5c6f84;
   --accent: #a79d96;
   --accent-foreground: #002147;
-  --success: oklch(0.72 0.19 150);
-  --warning: oklch(0.77 0.16 70);
-  --destructive: oklch(0.64 0.21 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: color-mix(in srgb, #a79d96 40%, #ffffff);
-  --input: color-mix(in srgb, #a79d96 40%, #ffffff);
-  --ring: #122f53;
+  --success: #15803d;
+  --warning: #b45309;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: #dcd8d3;
+  --input: #dcd8d3;
+  --ring: #002147;
 
   --gradient-accent: linear-gradient(120deg, var(--primary), var(--primary-light));
-  --glow-primary: 0 0 0 1px color-mix(in oklab, var(--primary) 50%, transparent),
-    0 20px 60px -20px color-mix(in oklab, var(--primary) 55%, transparent);
+  --glow-primary: 0 4px 20px -2px rgba(0, 33, 71, 0.12);
 }
 
 @layer base {
@@ -77,52 +76,68 @@
     -webkit-font-smoothing: antialiased;
   }
   a { text-decoration: none; }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
 }
 
 @utility text-gradient {
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--primary);
 }
-@utility bg-gradient-accent { background: var(--gradient-accent); }
+@utility bg-gradient-accent { background: var(--primary); }
 @utility shadow-glow { box-shadow: var(--glow-primary); }
 @utility eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--secondary);
+}
+@utility eyebrow-dark {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a79d96;
 }
 @utility grid-bg {
   background-image:
-    linear-gradient(color-mix(in oklab, var(--border) 60%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--border) 60%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+    linear-gradient(rgba(0, 33, 71, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 33, 71, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+@utility grid-bg-dark {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 @utility panel {
-  background: color-mix(in oklab, var(--card) 80%, transparent);
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.18);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.04);
+}
+@utility panel-dark {
+  background: #122f53;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  color: #ffffff;
 }
 
 @keyframes dash { to { stroke-dashoffset: -40; } }
 @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(400%); } }
 @keyframes float-slow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: .4; transform: scale(.8);} }
-@keyframes reveal-up { from { opacity: 0; transform: translateY(24px);} to { opacity: 1; transform: none; } }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(16px);} to { opacity: 1; transform: none; } }
 
 @utility animate-dash { stroke-dasharray: 6 14; animation: dash 1.6s linear infinite; }
 @utility animate-scan { animation: scan 5s ease-in-out infinite; }
 @utility animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
 @utility animate-pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
-@utility animate-reveal { animation: reveal-up .9s cubic-bezier(.2,.7,.2,1) both; }
+@utility animate-reveal { animation: reveal-up .6s cubic-bezier(.2,.7,.2,1) both; }
 
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {

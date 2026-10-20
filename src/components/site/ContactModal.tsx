@@ -72,18 +72,13 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
     <ContactModalContext.Provider value={{ isOpen, openContactModal, closeContactModal }}>
       {children}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-w-lg border-border bg-card/95 backdrop-blur-xl sm:rounded-2xl">
+        <DialogContent className="max-w-lg border border-[#dcd8d3] bg-white sm:rounded-lg shadow-xl text-[#002147]">
           <DialogHeader>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary/20 text-primary">
-                <ShieldCheck className="h-4 w-4 text-cyan" />
-              </span>
-              <p className="eyebrow text-xs">Quadrinomax Advisory</p>
-            </div>
-            <DialogTitle className="font-display text-2xl font-bold tracking-tight">
+            <p className="eyebrow text-xs">Quadrinomax Advisory</p>
+            <DialogTitle className="font-display text-xl sm:text-2xl font-normal text-[#002147] tracking-tight">
               Schedule Security Architecture Review
             </DialogTitle>
-            <DialogDescription className="text-sm text-muted-foreground">
+            <DialogDescription className="text-xs text-[#5c6f84] leading-relaxed">
               Connect with a Quadrinomax principal security engineer for a live architecture audit & custom threat surface review.
             </DialogDescription>
           </DialogHeader>
@@ -91,18 +86,18 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="contact-name" className="text-xs font-medium">Full Name *</Label>
+                <Label htmlFor="contact-name" className="text-xs font-semibold uppercase tracking-wider text-[#5c6f84]">Full Name *</Label>
                 <Input
                   id="contact-name"
                   placeholder="e.g. Elena Rostova"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
-                  className="bg-background/50 text-sm"
+                  className="bg-[#f3f1ee] border-[#dcd8d3] text-sm text-[#002147]"
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="contact-email" className="text-xs font-medium">Work Email *</Label>
+                <Label htmlFor="contact-email" className="text-xs font-semibold uppercase tracking-wider text-[#5c6f84]">Work Email *</Label>
                 <Input
                   id="contact-email"
                   type="email"
@@ -110,29 +105,29 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  className="bg-background/50 text-sm"
+                  className="bg-[#f3f1ee] border-[#dcd8d3] text-sm text-[#002147]"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="contact-company" className="text-xs font-medium">Company Name</Label>
+              <Label htmlFor="contact-company" className="text-xs font-semibold uppercase tracking-wider text-[#5c6f84]">Company Name</Label>
               <Input
                 id="contact-company"
                 placeholder="Acme Corp, Inc."
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                className="bg-background/50 text-sm"
+                className="bg-[#f3f1ee] border-[#dcd8d3] text-sm text-[#002147]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs font-medium">Primary Security Objective</Label>
+              <Label className="text-xs font-semibold uppercase tracking-wider text-[#5c6f84]">Primary Security Objective</Label>
               <Select value={objective} onValueChange={setObjective}>
-                <SelectTrigger className="bg-background/50 text-sm">
+                <SelectTrigger className="bg-[#f3f1ee] border-[#dcd8d3] text-sm text-[#002147]">
                   <SelectValue placeholder="Select primary objective" />
                 </SelectTrigger>
-                <SelectContent className="bg-card border-border">
+                <SelectContent className="bg-white border-[#dcd8d3]">
                   <SelectItem value="Cloud Infrastructure Defense">Cloud Infrastructure Defense (AWS/GCP/Azure)</SelectItem>
                   <SelectItem value="24/7 Managed SOC & Incident Response">24/7 Managed SOC & Incident Response</SelectItem>
                   <SelectItem value="Endpoint & Zero Trust EDR">Endpoint & Zero Trust Identity Protection</SelectItem>
@@ -143,35 +138,35 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="contact-message" className="text-xs font-medium">Scope or Message (Optional)</Label>
+              <Label htmlFor="contact-message" className="text-xs font-semibold uppercase tracking-wider text-[#5c6f84]">Scope or Message (Optional)</Label>
               <Textarea
                 id="contact-message"
                 placeholder="Describe your current cloud footprint, compliance deadlines, or active pain points..."
                 rows={3}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="bg-background/50 text-sm resize-none"
+                className="bg-[#f3f1ee] border-[#dcd8d3] text-sm text-[#002147] resize-none"
               />
             </div>
 
             <div className="flex items-center justify-between pt-2">
-              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                <Lock className="h-3 w-3 text-cyan" />
+              <div className="flex items-center gap-1.5 text-[11px] text-[#5c6f84]">
+                <Lock className="h-3 w-3 text-[#002147]" />
                 <span>NDA & SOC 2 Type II protected</span>
               </div>
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="gap-2 bg-gradient-accent text-white font-medium hover:opacity-90 shadow-glow"
+                className="gap-2 rounded-full bg-[#002147] text-white hover:bg-[#122f53] text-xs font-semibold uppercase tracking-wider px-6 py-2.5"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     <span>Processing...</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="h-4 w-4" />
+                    <Sparkles className="h-3.5 w-3.5" />
                     <span>Request Demo</span>
                   </>
                 )}

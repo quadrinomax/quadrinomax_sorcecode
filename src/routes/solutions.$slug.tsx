@@ -39,59 +39,61 @@ function SolutionPage() {
   return (
     <div className="min-h-screen bg-background">
       <Nav />
-      <main className="pt-16">
-        <section className="relative overflow-hidden py-20 md:py-28">
-          <div className="absolute inset-0 grid-bg" />
-          <div className="absolute left-1/2 top-10 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-          <div className="mx-auto max-w-7xl px-6">
+      <main className="pt-20">
+        {/* Solution Hero (Oxford Blue Dark Section) */}
+        <section className="relative overflow-hidden bg-[#002147] py-24 sm:py-32 text-white border-b border-white/10">
+          <div className="absolute inset-0 grid-bg-dark opacity-20 pointer-events-none" />
+          <div className="mx-auto max-w-[1140px] px-6 lg:px-8">
             <Link
-              to="/#solutions"
-              className="relative inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              to="/"
+              hash="solutions"
+              className="relative inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/60 transition-colors hover:text-white"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               All solutions
             </Link>
-            <div className="relative mt-12 max-w-4xl">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-primary/30 bg-primary/10">
-                <Icon className="h-7 w-7 text-primary" />
+            <div className="relative mt-8 max-w-3xl">
+              <span className="grid h-12 w-12 place-items-center rounded-lg border border-white/15 bg-[#122f53]">
+                <Icon className="h-6 w-6 text-white" />
               </span>
-              <p className="eyebrow mt-8">Quadrinomax Security solutions</p>
-              <h1 className="mt-4 text-4xl font-semibold md:text-6xl">{solution.title}</h1>
-              <p className="mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
+              <p className="eyebrow-dark mt-6 text-xs tracking-[0.25em] text-[#a79d96]">Quadrinomax Security solutions</p>
+              <h1 className="mt-3 text-3xl sm:text-5xl md:text-6xl font-normal text-white tracking-tight">{solution.title}</h1>
+              <p className="mt-6 text-base sm:text-lg text-white/70 leading-relaxed font-light">
                 {solution.description} {solution.overview}
               </p>
-              <p className="mt-6 font-mono text-sm text-cyan">{solution.tags}</p>
+              <p className="mt-6 font-mono text-xs text-[#a79d96]">{solution.tags}</p>
               <button
                 onClick={() => openContactModal(`${solution.title} Assessment`)}
-                className="mt-9 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-all hover:shadow-glow"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-xs font-semibold uppercase tracking-wider text-[#002147] transition-colors hover:bg-[#f3f1ee]"
               >
                 Discuss your security needs
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
         </section>
 
-        <section className="border-y border-border bg-surface/50 py-20 md:py-24">
-          <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr]">
+        {/* The Challenge (Off-white section) */}
+        <section className="bg-[#f3f1ee] py-24 sm:py-32 border-b border-[#dcd8d3]">
+          <div className="mx-auto grid max-w-[1140px] gap-12 px-6 lg:px-8 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <p className="eyebrow">The challenge</p>
-              <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
-                Understand the risk. Focus on what matters.
+              <p className="eyebrow text-xs">The challenge</p>
+              <h2 className="mt-3 text-2xl sm:text-4xl font-normal text-[#002147] tracking-tight">
+                UNDERSTAND THE <span className="font-semibold underline decoration-[#a79d96] decoration-2 underline-offset-8">RISK</span>. FOCUS ON WHAT MATTERS.
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              <p className="mt-6 text-sm sm:text-base leading-relaxed text-[#5c6f84]">
                 {solution.challenges}
               </p>
             </div>
-            <div className="panel p-7 md:p-9">
+            <div className="rounded-lg border border-[#dcd8d3] bg-white p-7 sm:p-9 shadow-sm">
               <div className="flex items-center gap-3">
-                <ShieldCheck className="h-5 w-5 text-cyan" />
-                <h2 className="text-xl font-semibold">What this service covers</h2>
+                <ShieldCheck className="h-5 w-5 text-[#002147]" />
+                <h3 className="text-lg font-normal text-[#002147]">What this service covers</h3>
               </div>
-              <ul className="mt-6 space-y-4">
+              <ul className="mt-6 space-y-3.5">
                 {solution.capabilities.map((capability) => (
-                  <li key={capability} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
+                  <li key={capability} className="flex gap-3 text-xs sm:text-sm leading-relaxed text-[#5c6f84]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#002147]" />
                     {capability}
                   </li>
                 ))}
@@ -100,46 +102,50 @@ function SolutionPage() {
           </div>
         </section>
 
-        <section className="py-20 md:py-24">
-          <div className="mx-auto max-w-7xl px-6">
+        {/* What good looks like (Dark Oxford Blue section) */}
+        <section className="bg-[#002147] text-white py-24 sm:py-32 border-b border-white/10">
+          <div className="mx-auto max-w-[1140px] px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="eyebrow">What good looks like</p>
-              <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
-                Practical progress your teams can build on.
+              <p className="eyebrow-dark text-xs">What good looks like</p>
+              <h2 className="mt-3 text-2xl sm:text-4xl font-normal text-white tracking-tight">
+                PRACTICAL <span className="font-semibold underline decoration-[#a79d96] decoration-2 underline-offset-8">PROGRESS</span> YOUR TEAMS CAN BUILD ON
               </h2>
-              <p className="mt-5 text-muted-foreground">
+              <p className="mt-4 text-sm text-white/70 leading-relaxed font-light">
                 Engagement scope is tailored to your environment, risk priorities, and existing controls. Typical goals include:
               </p>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
               {solution.outcomes.map((outcome, index) => (
-                <div key={outcome} className="panel p-6">
-                  <span className="font-mono text-sm text-cyan">0{index + 1}</span>
-                  <p className="mt-5 leading-relaxed text-foreground">{outcome}</p>
+                <div key={outcome} className="rounded-lg border border-white/10 bg-[#122f53] p-7">
+                  <span className="font-mono text-xs font-semibold text-[#a79d96]">0{index + 1}</span>
+                  <p className="mt-4 text-xs leading-relaxed text-white/80">{outcome}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="bg-surface/50 py-20 md:py-24">
-          <div className="mx-auto max-w-7xl px-6">
-            <p className="eyebrow">Explore more</p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Connected security disciplines.</h2>
-            <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Explore more (Off-white section) */}
+        <section className="bg-[#f3f1ee] py-24 sm:py-32 border-b border-[#dcd8d3]">
+          <div className="mx-auto max-w-[1140px] px-6 lg:px-8">
+            <p className="eyebrow text-xs">Explore more</p>
+            <h2 className="mt-3 text-2xl sm:text-4xl font-normal text-[#002147] tracking-tight">
+              CONNECTED <span className="font-semibold underline decoration-[#a79d96] decoration-2 underline-offset-8">SECURITY</span> DISCIPLINES
+            </h2>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedSolutions.map((related) => (
                 <Link
                   key={related.slug}
                   to="/solutions/$slug"
                   params={{ slug: related.slug }}
-                  className="group rounded-xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/60"
+                  className="group rounded-lg border border-[#dcd8d3] bg-white p-7 transition-colors hover:border-[#002147]/50"
                 >
                   <div className="flex items-center justify-between">
-                    <related.icon className="h-6 w-6 text-primary" />
-                    <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-cyan" />
+                    <related.icon className="h-5 w-5 text-[#002147]" />
+                    <ArrowRight className="h-4 w-4 text-[#a79d96] transition-transform group-hover:translate-x-1 group-hover:text-[#002147]" />
                   </div>
-                  <h3 className="mt-5 font-semibold">{related.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <h3 className="mt-5 text-base font-medium text-[#002147]">{related.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#5c6f84]">
                     {related.description}
                   </p>
                 </Link>
@@ -148,21 +154,22 @@ function SolutionPage() {
           </div>
         </section>
 
-        <section className="py-20 md:py-24">
-          <div className="mx-auto max-w-4xl px-6 text-center">
-            <p className="eyebrow">Take the next step</p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-5xl">
-              Start with your security priorities.
+        {/* Take the next step (Dark Oxford Blue section) */}
+        <section className="bg-[#002147] text-white py-24 sm:py-32">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <p className="eyebrow-dark text-xs tracking-[0.25em] text-[#a79d96]">Take the next step</p>
+            <h2 className="mt-4 text-3xl sm:text-5xl font-normal text-white tracking-tight">
+              Start with your <span className="font-semibold underline decoration-[#a79d96] decoration-2 underline-offset-8">security priorities</span>.
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
+            <p className="mx-auto mt-5 max-w-xl text-sm sm:text-base text-white/70 leading-relaxed font-light">
               Discuss your current environment, the risks you want to address, and a practical path forward with our team.
             </p>
             <button
               onClick={() => openContactModal(`${solution.title} Assessment`)}
-              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-all hover:shadow-glow"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-xs font-semibold uppercase tracking-wider text-[#002147] transition-colors hover:bg-[#f3f1ee]"
             >
               Request a consultation
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </section>
