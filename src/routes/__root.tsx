@@ -92,8 +92,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Quadrinomax Security — Cybersecurity Intelligence" },
-      { name: "description", content: "AI-driven cybersecurity for infrastructure, identities, applications and data." },
+      { title: "QuadrinoMAX — Technology, Research & Security" },
+      {
+        name: "description",
+        content:
+          "Cybersecurity, digital forensics, research and development, professional training, and technology consultancy.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

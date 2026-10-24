@@ -1,17 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Nav, Hero, Trust, Landscape, Solutions, Architecture, Dashboard, Industries,
-  Metrics, Ecosystem, CaseStudies, Testimonials, Pricing, Insights, About, CTA, Footer,
+  Nav,
+  Hero,
+  Solutions,
+  Industries,
+  Expertise,
+  Training,
+  Insights,
+  About,
+  HowWeWork,
+  FAQ,
+  CTA,
+  Footer,
 } from "@/components/site/Sections";
-import { ThreatSimulator } from "@/components/site/ThreatSimulator";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Quadrinomax Security — Defend What Matters. Secure What Comes Next." },
-      { name: "description", content: "AI-driven cybersecurity protecting infrastructure, identities, applications and data with 24/7 security operations." },
-      { property: "og:title", content: "Quadrinomax Security — Cybersecurity Intelligence" },
-      { property: "og:description", content: "Advanced, AI-driven cybersecurity for modern organizations." },
+      { title: "QuadrinoMAX — Technology, Research & Security" },
+      {
+        name: "description",
+        content:
+          "QuadrinoMAX delivers cybersecurity, digital forensics, research and development, training, and technology consultancy.",
+      },
+      { property: "og:title", content: "QuadrinoMAX — Technology, Research & Security" },
+      {
+        property: "og:description",
+        content:
+          "Technology-driven solutions and research-led innovation for security and digital resilience.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -25,20 +42,14 @@ function Index() {
       <Nav />
       <main>
         <Hero />
-        <Trust />
-        <Landscape />
-        <Solutions />
-        <Architecture />
-        <Dashboard />
-        <ThreatSimulator />
-        <Industries />
-        <Metrics />
-        <Ecosystem />
-        <CaseStudies />
-        <Testimonials />
-        <Pricing />
-        <Insights />
         <About />
+        <HowWeWork />
+        <Solutions />
+        <Industries />
+        <Expertise />
+        <Training />
+        <Insights />
+        <FAQ />
         <CTA />
       </main>
       <Footer />
