@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ChevronDown, ChevronRight, ArrowLeft, Menu, X, Globe } from "lucide-react";
 import { useContactModal } from "@/components/site/ContactModal";
+import { useLanguage, supportedLanguages } from "@/lib/i18n";
 import { wrap } from "../shared";
 
 export function Nav() {
@@ -9,6 +10,7 @@ export function Nav() {
   const [activeFolder, setActiveFolder] = useState<"expertise" | "company" | null>(null);
   const [languageOpen, setLanguageOpen] = useState(false);
   const { openContactModal } = useContactModal();
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
@@ -27,24 +29,24 @@ export function Nav() {
     >
       <div className={`${wrap} flex h-20 items-center justify-between`}>
         <a href="/#top" className="flex items-center gap-3">
-          <img src="/main-logo.png" alt="Quadrinomax Security" className="h-14 w-auto rounded" />
+          <img src="/main-logo.png" alt="Quadrinomax Security" className="h-20 w-auto rounded sm:h-24" />
         </a>
         <nav className="hidden items-center gap-7 text-white/80 lg:flex font-medium">
           <a
             href="/#solutions"
             className="uppercase tracking-wider text-xs font-semibold transition-colors hover:text-white"
           >
-            Solutions
+            {t("nav.solutions")}
           </a>
           <a
             href="/#industries"
             className="uppercase tracking-wider text-xs font-semibold transition-colors hover:text-white text-white/80"
           >
-            Industries
+            {t("nav.industries")}
           </a>
           <div className="group relative py-2">
             <button className="flex items-center gap-1.5 transition-colors hover:text-white uppercase tracking-wider text-xs font-semibold">
-              Expertise{" "}
+              {t("nav.expertise")} {" "}
               <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180 text-white/60" />
             </button>
             <div className="invisible absolute -left-4 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
@@ -71,17 +73,17 @@ export function Nav() {
             href="/#training"
             className="uppercase tracking-wider text-xs font-semibold transition-colors hover:text-white text-white/80"
           >
-            Training
+            {t("nav.training")}
           </a>
           <a
             href="/#insights"
             className="uppercase tracking-wider text-xs font-semibold transition-colors hover:text-white text-white/80"
           >
-            Insights
+            {t("nav.insights")}
           </a>
           <div className="group relative py-2">
             <button className="flex items-center gap-1.5 transition-colors hover:text-white uppercase tracking-wider text-xs font-semibold">
-              Company{" "}
+              {t("nav.company")} {" "}
               <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180 text-white/60" />
             </button>
             <div className="invisible absolute -left-4 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
@@ -116,22 +118,39 @@ export function Nav() {
               className="inline-flex items-center gap-1.5 text-xs text-white/70 transition-colors hover:text-white"
             >
               <Globe className="h-3.5 w-3.5" />
-              <span className="font-semibold tracking-wider uppercase">EN</span>
+              <span className="font-semibold tracking-wider uppercase">
+                {supportedLanguages.find((item) => item.code === language)?.label ?? "EN"}
+              </span>
             </button>
             {languageOpen && (
-              <p
+              <div
                 role="status"
-                className="absolute right-0 top-full mt-3 w-52 rounded-md bg-white p-3 text-xs text-[#002147] shadow-lg"
+                className="absolute right-0 top-full mt-3 w-44 rounded-md bg-white p-2 text-xs text-[#002147] shadow-lg"
               >
-                English is currently available.
-              </p>
+                {supportedLanguages.map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => {
+                      setLanguage(item.code);
+                      setLanguageOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between rounded px-2 py-2 text-left font-medium transition-colors ${
+                      language === item.code ? "bg-[#e8eef6] text-[#002147]" : "text-[#002147]/70 hover:bg-[#f3f1ee]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {language === item.code && <span>✓</span>}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
           <button
             onClick={() => openContactModal("Start a project")}
             className="hidden rounded-full bg-white px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#002147] transition-colors hover:bg-[#f3f1ee] sm:inline-flex"
           >
-            Start a Project
+            {t("nav.startProject")}
           </button>
           <button
             className="p-1 text-white lg:hidden"

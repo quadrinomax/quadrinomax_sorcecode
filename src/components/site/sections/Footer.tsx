@@ -1,24 +1,26 @@
+import { useLanguage } from "@/lib/i18n";
 import { wrap } from "../shared";
 
 export function Footer() {
+  const { t } = useLanguage();
   const cols: [string, [string, string][]][] = [
     [
-      "Explore",
+      t("footer.explore"),
       [
-        ["Solutions", "/#solutions"],
-        ["Industries", "/#industries"],
-        ["Expertise", "/#expertise"],
-        ["Training & Development", "/#training"],
-        ["Insights", "/#insights"],
+        [t("footer.solutions"), "/#solutions"],
+        [t("footer.industries"), "/#industries"],
+        [t("footer.expertise"), "/#expertise"],
+        [t("footer.training"), "/#training"],
+        [t("footer.insights"), "/#insights"],
       ],
     ],
     [
-      "Company",
+      t("footer.company"),
       [
-        ["About QuadrinoMAX", "/#company"],
-        ["How we work", "/#how-we-work"],
-        ["Common questions", "/#faq"],
-        ["Start a project", "/#contact"],
+        [t("footer.about"), "/#company"],
+        [t("footer.how"), "/#how-we-work"],
+        [t("footer.questions"), "/#faq"],
+        [t("footer.startProject"), "/#contact"],
       ],
     ],
   ];
@@ -27,7 +29,7 @@ export function Footer() {
       <div className={`${wrap} grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]`}>
         <div>
           <a href="/#top" className="inline-flex">
-            <img src="/main-logo.png" alt="QuadrinoMAX" className="h-14 w-auto rounded" />
+            <img src="/main-logo.png" alt="QuadrinoMAX" className="h-20 w-auto rounded sm:h-24" />
           </a>
           <p className="mt-4 max-w-xs text-xs text-white/60 leading-relaxed">
             Technology, research, and security for a safer and more resilient digital future.
@@ -36,7 +38,7 @@ export function Footer() {
             className="mt-4 inline-block text-xs text-white/60 hover:text-white"
             href="mailto:security@quadrinomax.com"
           >
-            Contact QuadrinoMAX
+            {t("footer.contact")}
           </a>
         </div>
         {cols.map(([heading, links]) => (

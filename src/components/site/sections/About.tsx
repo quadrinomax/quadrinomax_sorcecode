@@ -1,8 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import { useContactModal } from "@/components/site/ContactModal";
+import { useLanguage } from "@/lib/i18n";
 import { Count, Reveal, wrap } from "../shared";
 
 export function About() {
+  const { t } = useLanguage();
   const values = [
     [
       "Integrity and Trust",
@@ -36,22 +38,15 @@ export function About() {
       <div className={wrap}>
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_18rem]">
           <Reveal>
-            <p className="eyebrow">Company</p>
+            <p className="eyebrow">{t("about.company")}</p>
             <h2 className="mt-3 max-w-3xl text-3xl sm:text-4xl font-normal text-[#002147] tracking-tight">
-              Building Trust Through Technology, Research, and Innovation
+              {t("about.title")}
             </h2>
             <p className="mt-6 max-w-4xl text-sm sm:text-base leading-relaxed text-[#5c6f84]">
-              QuadrinoMAX is a technology-driven organization focused on law enforcement
-              technologies, cybersecurity, research and development, and strategic consultancy. We
-              combine technical expertise, scientific research, and practical problem-solving to
-              address complex security challenges for law enforcement agencies, government
-              institutions, enterprises, and research organizations.
+              {t("about.copy1")}
             </p>
             <p className="mt-4 max-w-4xl text-sm sm:text-base leading-relaxed text-[#5c6f84]">
-              We bridge technological innovation and real-world application through advanced
-              technology development and evaluation, evidence-informed methodologies, and tailored
-              consultancy. We are committed to responsible innovation, professional integrity, and
-              the ethical application of technology.
+              {t("about.copy2")}
             </p>
           </Reveal>
           <Reveal delay={100}>
@@ -67,7 +62,7 @@ export function About() {
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           <Reveal delay={80} className="h-full">
             <article className="h-full rounded-lg border border-[#dcd8d3] bg-white p-7 transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-9">
-              <h3 className="text-lg font-semibold text-[#002147]">Our Mission</h3>
+              <h3 className="text-lg font-semibold text-[#002147]">{t("about.mission")}</h3>
               <p className="mt-3 text-sm leading-relaxed text-[#5c6f84]">
                 To empower law enforcement agencies, government institutions, and organizations
                 through innovative technology solutions, advanced research and development, expert
@@ -79,7 +74,7 @@ export function About() {
           </Reveal>
           <Reveal delay={160} className="h-full">
             <article className="h-full rounded-lg border border-[#dcd8d3] bg-white p-7 transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-9">
-              <h3 className="text-lg font-semibold text-[#002147]">Our Vision</h3>
+              <h3 className="text-lg font-semibold text-[#002147]">{t("about.vision")}</h3>
               <p className="mt-3 text-sm leading-relaxed text-[#5c6f84]">
                 To become a trusted technology and research partner advancing law enforcement
                 capabilities, cybersecurity resilience, and security-focused innovation. We aspire
@@ -91,9 +86,9 @@ export function About() {
         </div>
         <div className="mt-14">
           <Reveal>
-            <p className="eyebrow">What guides us</p>
+            <p className="eyebrow">{t("about.guides")}</p>
             <h3 className="mt-2 text-2xl font-semibold text-[#002147]">
-              Six principles. One responsible approach.
+              {t("about.principles")}
             </h3>
           </Reveal>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -133,9 +128,9 @@ export function About() {
           className="mt-14 rounded-lg border border-[#dcd8d3] bg-white p-7 sm:p-9"
         >
           <Reveal>
-            <p className="eyebrow">Leadership</p>
+            <p className="eyebrow">{t("about.leadership")}</p>
             <h3 className="mt-2 text-2xl font-semibold text-[#002147]">
-              The people guiding our work
+              {t("about.people")}
             </h3>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5c6f84]">
               QuadrinoMAX is guided by a commitment to technical excellence, research-led

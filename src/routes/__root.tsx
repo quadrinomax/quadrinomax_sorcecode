@@ -119,6 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 import { ContactModalProvider } from "@/components/site/ContactModal";
 import { Toaster } from "@/components/ui/sonner";
+import { LanguageProvider } from "@/lib/i18n";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -126,11 +127,13 @@ function RootComponent() {
   return (
     <RootDocument>
       <QueryClientProvider client={queryClient}>
-        <ContactModalProvider>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-          <Toaster position="top-right" richColors />
-        </ContactModalProvider>
+        <LanguageProvider>
+          <ContactModalProvider>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+            <Toaster position="top-right" richColors />
+          </ContactModalProvider>
+        </LanguageProvider>
       </QueryClientProvider>
     </RootDocument>
   );
