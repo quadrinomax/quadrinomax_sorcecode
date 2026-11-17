@@ -7,28 +7,28 @@ export function About() {
   const { t } = useLanguage();
   const values = [
     [
-      "Integrity and Trust",
-      "We uphold honesty, accountability, confidentiality, and professional ethics in every engagement.",
+      "Integrity & Confidentiality",
+      "We uphold absolute discretion, accountability, and the highest professional ethics in every mission and client engagement.",
     ],
     [
-      "Innovation and Research",
-      "We pursue scientific inquiry, emerging technologies, and continuous research to develop effective, future-ready solutions.",
+      "Applied Research",
+      "We pursue rigorous scientific inquiry and emerging technologies to engineer proactive, future-ready security capabilities.",
     ],
     [
-      "Technical Excellence",
-      "We emphasize sound methodologies, technical precision, quality assurance, and measurable outcomes.",
+      "Technical Precision",
+      "We apply validated methodologies, zero-trust principles, and quantifiable benchmarks to ensure measurable defensive excellence.",
     ],
     [
-      "Ethical and Responsible Technology",
-      "We promote lawful, transparent, and responsible technology practices, particularly in security-sensitive applications.",
+      "Ethical Stewardship",
+      "We promote lawful, responsible, and transparent technology practices tailored specifically for mission-critical ecosystems.",
     ],
     [
-      "Collaboration and Partnership",
-      "We build productive relationships with law enforcement, industry, academia, and research institutions.",
+      "Strategic Collaboration",
+      "We build trusted, productive alliances with law enforcement, government bodies, academic institutions, and industry pioneers.",
     ],
     [
-      "Security and Resilience",
-      "We prioritize digital asset protection, responsible information handling, and stronger organizational security.",
+      "Operational Resilience",
+      "We architect robust, adaptive defense-in-depth solutions designed to protect vital digital assets and maintain business continuity.",
     ],
   ];
   const { openContactModal } = useContactModal();
@@ -42,44 +42,44 @@ export function About() {
             <h2 className="mt-3 max-w-3xl text-3xl sm:text-4xl font-normal text-[#002147] tracking-tight">
               {t("about.title")}
             </h2>
-            <p className="mt-6 max-w-4xl text-sm sm:text-base leading-relaxed text-[#5c6f84]">
+            <p className="mt-6 max-w-4xl text-sm sm:text-base leading-relaxed text-[#5c6f84] text-pretty">
               {t("about.copy1")}
             </p>
-            <p className="mt-4 max-w-4xl text-sm sm:text-base leading-relaxed text-[#5c6f84]">
+            <p className="mt-4 max-w-4xl text-sm sm:text-base leading-relaxed text-[#5c6f84] text-pretty">
               {t("about.copy2")}
             </p>
           </Reveal>
           <Reveal delay={100}>
-            <img
-              src="/document-images/quadrinomax-brand.png"
-              alt="QuadrinoMAX research, development, consultancy, and services"
-              loading="lazy"
-              decoding="async"
-              className="mx-auto w-full max-w-xs rounded-lg border border-[#dcd8d3] shadow-sm"
-            />
+            <div className="mx-auto flex w-full max-w-xs items-center justify-center rounded-lg border border-[#dcd8d3] bg-[#002147] p-6 shadow-sm">
+              <img
+                src="/main-logo.png"
+                alt="QuadrinoMAX Security"
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full max-w-[200px] object-contain"
+              />
+            </div>
           </Reveal>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           <Reveal delay={80} className="h-full">
             <article className="h-full rounded-lg border border-[#dcd8d3] bg-white p-7 transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-9">
               <h3 className="text-lg font-semibold text-[#002147]">{t("about.mission")}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5c6f84]">
-                To empower law enforcement agencies, government institutions, and organizations
-                through innovative technology solutions, advanced research and development, expert
-                consultancy, and comprehensive cybersecurity services. We aim to strengthen security
-                capabilities, advance investigative technologies, mitigate cyber risks, and
-                translate scientific knowledge into practical solutions.
+              <p className="mt-3 text-sm leading-relaxed text-[#5c6f84] text-pretty">
+                To safeguard critical systems and empower investigative and security agencies
+                through pioneering research, robust digital forensics, and specialized technical
+                consultancy—translating advanced scientific knowledge into dependable defense
+                solutions.
               </p>
             </article>
           </Reveal>
           <Reveal delay={160} className="h-full">
             <article className="h-full rounded-lg border border-[#dcd8d3] bg-white p-7 transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-9">
               <h3 className="text-lg font-semibold text-[#002147]">{t("about.vision")}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5c6f84]">
-                To become a trusted technology and research partner advancing law enforcement
-                capabilities, cybersecurity resilience, and security-focused innovation. We aspire
-                to contribute to a safer digital and physical environment through pioneering
-                research, responsible technology development, and strategic expertise.
+              <p className="mt-3 text-sm leading-relaxed text-[#5c6f84] text-pretty">
+                To be a premier global authority in applied security science, fostering a safer and
+                more resilient digital landscape through ethical innovation, proactive defense
+                methodologies, and enduring institutional partnerships.
               </p>
             </article>
           </Reveal>
@@ -132,10 +132,10 @@ export function About() {
             <h3 className="mt-2 text-2xl font-semibold text-[#002147]">
               {t("about.people")}
             </h3>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5c6f84]">
-              QuadrinoMAX is guided by a commitment to technical excellence, research-led
-              innovation, and responsible security practices. Leadership brings together expertise
-              in technology, cybersecurity, law enforcement applications, research, and consultancy.
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5c6f84] text-pretty">
+              QuadrinoMAX is guided by leaders with deep expertise in defensive cyber operations,
+              digital forensics, law enforcement technologies, and enterprise governance—steering
+              our mission with technical precision, strategic foresight, and unwavering integrity.
             </p>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -163,10 +163,9 @@ export function About() {
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           <article id="careers" className="rounded-lg bg-[#002147] p-7 text-white sm:p-9">
             <h3 className="text-lg font-semibold">Careers — Innovate with Purpose</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/70">
-              We welcome professionals, researchers, and technology specialists passionate about
-              cybersecurity, law enforcement technologies, research and development, and emerging
-              innovation.
+            <p className="mt-3 text-sm leading-relaxed text-white/70 text-pretty">
+              Join an elite team of security researchers, forensic analysts, and software engineers
+              building mission-critical technologies that safeguard essential systems worldwide.
             </p>
             <button
               onClick={() => openContactModal("Career opportunities")}
@@ -177,10 +176,10 @@ export function About() {
           </article>
           <article id="partnerships" className="rounded-lg bg-[#002147] p-7 text-white sm:p-9">
             <h3 className="text-lg font-semibold">Partnerships — Advancing Security Together</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/70">
-              We seek collaboration with law enforcement agencies, government organizations,
-              academic institutions, research laboratories, and technology enterprises to advance
-              research and address evolving security challenges.
+            <p className="mt-3 text-sm leading-relaxed text-white/70 text-pretty">
+              We collaborate with law enforcement, defense organizations, academic laboratories,
+              and industry leaders to accelerate security breakthroughs and address evolving
+              threats together.
             </p>
             <button
               onClick={() => openContactModal("Partnership opportunities")}

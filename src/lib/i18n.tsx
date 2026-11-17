@@ -30,9 +30,9 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "about.company": "Company",
     "about.title": "Building Trust Through Technology, Research, and Innovation",
     "about.copy1":
-      "QuadrinoMAX is a technology-driven organization focused on law enforcement technologies, cybersecurity, research and development, and strategic consultancy. We combine technical expertise, scientific research, and practical problem-solving to address complex security challenges for law enforcement agencies, government institutions, enterprises, and research organizations.",
+      "QuadrinoMAX is an advanced cybersecurity, digital forensics, and applied research firm dedicated to protecting critical systems and empowering public and private institutions. We unite rigorous scientific research with battle-tested engineering to counter sophisticated digital threats and resolve complex operational challenges.",
     "about.copy2":
-      "We bridge technological innovation and real-world application through advanced technology development and evaluation, evidence-informed methodologies, and tailored consultancy. We are committed to responsible innovation, professional integrity, and the ethical application of technology.",
+      "By transforming laboratory discoveries into mission-ready security capabilities, we deliver measurable resilience tailored to sensitive environments. Every engagement is underpinned by absolute operational integrity, rigorous methodology, and the highest standards of professional ethics.",
     "about.mission": "Our Mission",
     "about.vision": "Our Vision",
     "about.guides": "What guides us",
@@ -75,9 +75,9 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "about.company": "Empresa",
     "about.title": "Generando confianza mediante tecnología, investigación e innovación",
     "about.copy1":
-      "QuadrinoMAX es una organización orientada a la tecnología, enfocada en tecnologías para la seguridad, ciberseguridad, investigación y desarrollo, y consultoría estratégica. Combinamos experiencia técnica, investigación científica y resolución práctica de problemas para abordar desafíos complejos de seguridad.",
+      "QuadrinoMAX es una firma de ciberseguridad avanzada, análisis forense digital e investigación aplicada, dedicada a proteger infraestructuras críticas y respaldar instituciones públicas y privadas. Unimos investigación científica rigurosa e ingeniería comprobada para contrarrestar ciberamenazas complejas.",
     "about.copy2":
-      "Conectamos innovación tecnológica con aplicación real a través del desarrollo avanzado, la evaluación, metodologías basadas en evidencia y consultoría personalizada. Estamos comprometidos con la innovación responsable, la integridad profesional y la aplicación ética de la tecnología.",
+      "Transformamos descubrimientos de laboratorio en capacidades de seguridad operativas y medibles para entornos de alta exigencia. Cada proyecto se rige por una estricta confidencialidad, metodologías precisas y los más altos estándares éticos y profesionales.",
     "about.mission": "Nuestra misión",
     "about.vision": "Nuestra visión",
     "about.guides": "Lo que nos guía",
@@ -120,9 +120,9 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "about.company": "الشركة",
     "about.title": "بناء الثقة من خلال التكنولوجيا والبحث والابتكار",
     "about.copy1":
-      "QuadrinoMAX هي منظمة تكنولوجية تركز على تقنيات إنفاذ القانون والأمن السيبراني والبحث والتطوير والاستشارات الاستراتيجية. ندمج الخبرة التقنية والبحث العلمي وحل المشكلات العملية لمعالجة تحديات الأمان المعقدة.",
+      "تعتبر QuadrinoMAX مؤسسة رائدة في مجال الأمن السيبراني والأدلة الرقمية والبحوث التطبيقية، مكرسة لحماية البنى التحتية الحيوية ودعم المؤسسات الحكومية والخاصة. نجمع بين البحث العلمي الدقيق والحلول الهندسية المتقدمة للتصدي للتهديدات الرقمية المعقدة.",
     "about.copy2":
-      "نربط بين الابتكار التكنولوجي والتطبيق الواقعي من خلال التطوير المتقدم والتقييم والمنهجيات القائمة على الأدلة والاستشارات المخصصة. نحن ملتزمون بالابتكار المسؤول والنزاهة المهنية والتطبيق الأخلاقي للتكنولوجيا.",
+      "من خلال تحويل الابتكارات البحثية إلى قدرات أمنية ميدانية موثوقة، نقدم مستويات مرونة قابلة للقياس مخصصة للبيئات الحساسة. وترتكز جميع خدماتنا على السرية التشغيلية المطلقة والمعايير الأخلاقية والمهنية الصارمة.",
     "about.mission": "مهمتنا",
     "about.vision": "رؤيتنا",
     "about.guides": "ما الذي يوجهنا",
