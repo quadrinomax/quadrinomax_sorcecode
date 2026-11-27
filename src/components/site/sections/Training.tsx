@@ -1,132 +1,8 @@
-import {
-  BookOpen,
-  BriefcaseBusiness,
-  Check,
-  GraduationCap,
-  Lightbulb,
-  Microscope,
-  Network,
-  ShieldCheck,
-} from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { useContactModal } from "@/components/site/ContactModal";
+import { trainingPrograms } from "@/lib/training";
 import { Reveal, SectionHead, wrap } from "../shared";
-
-const trainingPrograms = [
-  {
-    title: "Academic Courses",
-    image: "/document-images/training-academic.jpg",
-    imageAlt: "Students attending a QuadrinoMAX cybersecurity course",
-    subtitle: "Structured learning and knowledge development",
-    description:
-      "Build conceptual foundations and applied knowledge in cybersecurity, digital forensics, artificial intelligence, information technology, and security studies.",
-    items: [
-      "Foundation and advanced learning modules",
-      "Curriculum-aligned technical subjects",
-      "Project-based learning and case studies",
-      "Guest lectures and academic collaborations",
-    ],
-    icon: BookOpen,
-  },
-  {
-    title: "Professional Training Programmes",
-    image: "/document-images/training-professional.jpg",
-    imageAlt: "Security professionals collaborating at an operations desk",
-    subtitle: "Workforce capability and professional excellence",
-    description:
-      "Strengthen the knowledge and practical capabilities of individuals and teams working in technology, cybersecurity, investigations, and security management.",
-    items: [
-      "Cybersecurity awareness and risk management",
-      "Digital investigation and forensic methodologies",
-      "Cyber incident response and preparedness",
-      "Security governance and technology risk",
-      "Training tailored to organizational requirements",
-    ],
-    icon: BriefcaseBusiness,
-  },
-  {
-    title: "Research Internship Programmes",
-    image: "/document-images/training-internship.jpg",
-    imageAlt: "Interns learning digital forensics in a supervised laboratory",
-    subtitle: "Explore. Investigate. Innovate.",
-    description:
-      "Opportunities for eligible students and early-career researchers to explore emerging technologies and contribute to supervised projects.",
-    items: [
-      "Cybersecurity and digital forensics",
-      "Artificial intelligence and machine learning",
-      "Digital evidence and investigative technologies",
-      "Emerging technologies and security research",
-      "Research methods and prototype development",
-    ],
-    icon: Microscope,
-  },
-  {
-    title: "Fellowship Programmes",
-    image: "/document-images/training-fellowship.jpg",
-    imageAlt: "Researchers collaborating on a technology project",
-    subtitle: "Developing future researchers and thought leaders",
-    description:
-      "Support advanced learning, independent inquiry, and interdisciplinary collaboration through appropriately structured fellowship initiatives.",
-    items: [
-      "Cybersecurity and emerging technology research",
-      "Digital forensics and law enforcement technology",
-      "Technology policy and national security studies",
-      "Collaborative research and publication development",
-      "Mentorship and knowledge exchange",
-    ],
-    icon: GraduationCap,
-  },
-  {
-    title: "Technical Courses and Hands-On Labs",
-    image: "/document-images/training-technical-labs.jpg",
-    imageAlt: "Instructor guiding learners through hands-on technical lab work",
-    subtitle: "Practical skills for real-world challenges",
-    description:
-      "Applied learning through demonstrations, supervised laboratory activities, practical exercises, and project-oriented assignments in controlled environments.",
-    items: [
-      "Digital forensics and forensic tool methodologies",
-      "Network security and vulnerability assessment",
-      "Ethical hacking and penetration-testing fundamentals",
-      "AI and machine learning applications",
-      "Incident investigation and security analytics",
-      "Secure system design and cyber resilience",
-    ],
-    icon: Network,
-  },
-  {
-    title: "Workshops and Masterclasses",
-    image: "/document-images/training-workshops.jpg",
-    imageAlt: "Participants taking part in an instructor-led technology workshop",
-    subtitle: "Focused learning. Collaborative innovation.",
-    description:
-      "Focused opportunities to explore specialized subjects, exchange expertise, and engage with current technical and professional challenges.",
-    items: [
-      "Expert-led technical workshops",
-      "Research methodology and academic writing",
-      "Emerging cyber threats and defensive practices",
-      "AI applications in security and investigations",
-      "Technology policy and security strategy",
-      "Industry-oriented demonstrations and case studies",
-    ],
-    icon: Lightbulb,
-  },
-  {
-    title: "Tabletop Exercises and Simulation-Based Training",
-    image: "/document-images/training-tabletop.jpg",
-    imageAlt: "A team discussing a simulated security incident during an exercise",
-    subtitle: "Prepare. Respond. Learn.",
-    description:
-      "Scenario-based discussions help teams examine decisions, responsibilities, communication, and response procedures during simulated security incidents.",
-    items: [
-      "Cyber incident response scenarios",
-      "Ransomware and data breach simulations",
-      "Digital infrastructure disruption scenarios",
-      "Crisis communication and escalation exercises",
-      "Law enforcement and inter-agency coordination",
-      "Post-exercise evaluation and lessons learned",
-    ],
-    icon: ShieldCheck,
-  },
-];
 
 export function Training() {
   const participants = [
@@ -159,7 +35,11 @@ export function Training() {
       "Assess learning outcomes and identify opportunities for further professional development.",
     ],
   ];
+
   const { openContactModal } = useContactModal();
+  const gridPrograms = trainingPrograms.slice(0, 6);
+  const featuredProgram = trainingPrograms[6]!;
+  const FeaturedIcon = featuredProgram.icon;
 
   return (
     <section id="training" className="bg-[#f3f1ee] py-24 sm:py-32 border-b border-[#dcd8d3]">
@@ -176,59 +56,126 @@ export function Training() {
           }
           sub="We support students, researchers, working professionals, law enforcement personnel, government stakeholders, and organizations through academic learning, specialized technical training, research opportunities, and scenario-based exercises."
         />
-        <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {trainingPrograms.map(
-            ({ title, image, imageAlt, subtitle, description, items, icon: Icon }, index) => (
-              <Reveal key={title} delay={Math.min(index * 70, 350)}>
-                <article className="group h-full overflow-hidden rounded-lg border border-[#dcd8d3] bg-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <img
-                    src={image}
-                    alt={imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div className="p-7">
-                    <div className="flex items-center justify-between">
-                      <Icon className="h-6 w-6 text-[#002147]" aria-hidden="true" />
-                      <span className="font-mono text-xs text-[#a79d96]">0{index + 1}</span>
+
+        {/* 3x2 Clean Programme Cards Grid */}
+        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {gridPrograms.map(
+            ({ slug, num, title, image, imageAlt, subtitle, description, icon: Icon }, index) => (
+              <Reveal key={slug} delay={Math.min(index * 70, 350)} className="h-full">
+                <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#dcd8d3] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#002147]/30 hover:shadow-lg">
+                  <div className="relative h-48 overflow-hidden">
+                    <img
+                      src={image}
+                      alt={imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#002147]/55 via-transparent to-transparent" />
+                    <span className="absolute right-4 top-4 rounded-full bg-[#002147]/85 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-sm">
+                      {num}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-7">
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#e8eef6] text-[#002147]">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5c6f84]">
+                          {subtitle}
+                        </p>
+                      </div>
+
+                      <h3 className="mt-4 text-lg font-semibold text-[#002147]">{title}</h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#5c6f84]">
+                        {description}
+                      </p>
                     </div>
-                    <h3 className="mt-6 text-lg font-semibold text-[#002147]">{title}</h3>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5c6f84]">
-                      {subtitle}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#5c6f84]">{description}</p>
-                    <ul className="mt-5 space-y-2">
-                      {items.map((item) => (
-                        <li
-                          key={item}
-                          className="flex gap-2 text-xs leading-relaxed text-[#5c6f84]"
-                        >
-                          <Check
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#002147]"
-                            aria-hidden="true"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+
+                    <div className="mt-6 border-t border-[#dcd8d3]/70 pt-4">
+                      <Link
+                        to="/training/$slug"
+                        params={{ slug }}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#002147] transition-colors hover:text-[#122f53]"
+                      >
+                        Explore programme details
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               </Reveal>
             ),
           )}
         </div>
+
+        {/* Featured Full-Width 7th Card */}
+        <Reveal delay={200} className="mt-6">
+          <article className="group grid overflow-hidden rounded-xl border border-[#dcd8d3] bg-white shadow-sm transition-all duration-300 hover:border-[#002147]/30 hover:shadow-lg lg:grid-cols-[0.95fr_1.35fr]">
+            <div className="relative min-h-[220px] overflow-hidden lg:min-h-full">
+              <img
+                src={featuredProgram.image}
+                alt={featuredProgram.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#002147]/60 via-transparent to-transparent" />
+              <span className="absolute left-4 top-4 rounded-full bg-[#002147]/85 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-sm">
+                {featuredProgram.num} · Simulation Lab
+              </span>
+            </div>
+
+            <div className="flex flex-col justify-between p-7 sm:p-9">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#e8eef6] text-[#002147]">
+                    <FeaturedIcon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5c6f84]">
+                    {featuredProgram.subtitle}
+                  </p>
+                </div>
+
+                <h3 className="mt-4 text-xl font-semibold text-[#002147] sm:text-2xl">
+                  {featuredProgram.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#5c6f84]">
+                  {featuredProgram.description}
+                </p>
+              </div>
+
+              <div className="mt-7 flex items-center justify-between border-t border-[#dcd8d3]/70 pt-5">
+                <Link
+                  to="/training/$slug"
+                  params={{ slug: featuredProgram.slug }}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#002147] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#122f53]"
+                >
+                  Explore Simulation Training
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+
         <p className="mt-6 text-xs leading-relaxed text-[#5c6f84]">
           Programme delivery, eligibility, duration, supervision, funding, and selection depend on
           the individual programme. Practical activities take place in authorized environments, and
           tabletop exercises use simulations rather than live operational systems.
         </p>
-        <div className="mt-16 grid gap-12 lg:grid-cols-2">
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-2">
           <div>
             <h3 className="text-xl font-semibold text-[#002147]">Who can participate?</h3>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {participants.map(([title, description]) => (
-                <div key={title} className="rounded-lg border border-[#dcd8d3] bg-white p-5">
+                <div
+                  key={title}
+                  className="rounded-xl border border-[#dcd8d3] bg-white p-6 shadow-sm transition-colors hover:border-[#002147]/35"
+                >
                   <h4 className="text-sm font-semibold text-[#002147]">{title}</h4>
                   <p className="mt-2 text-xs leading-relaxed text-[#5c6f84]">{description}</p>
                 </div>
@@ -237,13 +184,15 @@ export function Training() {
           </div>
           <div>
             <h3 className="text-xl font-semibold text-[#002147]">Our training methodology</h3>
-            <ol className="mt-6 space-y-4">
+            <ol className="mt-6 space-y-3.5">
               {methodology.map(([title, description], index) => (
                 <li
                   key={title}
-                  className="flex gap-4 rounded-lg border border-[#dcd8d3] bg-white p-4"
+                  className="flex items-start gap-4 rounded-xl border border-[#dcd8d3] bg-white p-5 shadow-sm transition-colors hover:border-[#002147]/35"
                 >
-                  <span className="font-mono text-xs text-[#a79d96]">0{index + 1}</span>
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e8eef6] font-mono text-xs font-semibold text-[#002147]">
+                    0{index + 1}
+                  </span>
                   <div>
                     <h4 className="text-sm font-semibold text-[#002147]">{title}</h4>
                     <p className="mt-1 text-xs leading-relaxed text-[#5c6f84]">{description}</p>
@@ -253,23 +202,24 @@ export function Training() {
             </ol>
           </div>
         </div>
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-lg bg-[#002147] p-8 text-white sm:flex-row sm:items-center sm:p-10">
+
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#002147] p-8 text-white shadow-lg sm:flex-row sm:items-center sm:p-10">
           <div>
             <h3 className="text-xl font-semibold">Take the next step with QuadrinoMAX</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">
               Tell us whether you are exploring a research career, strengthening professional
               skills, or preparing your organization for evolving challenges.
             </p>
           </div>
           <button
             onClick={() => openContactModal("Training and professional development")}
-            className="shrink-0 rounded-full bg-white px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#002147] hover:bg-[#f3f1ee]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#002147] transition-colors hover:bg-[#f3f1ee]"
           >
             Enquire about training
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
     </section>
   );
 }
-

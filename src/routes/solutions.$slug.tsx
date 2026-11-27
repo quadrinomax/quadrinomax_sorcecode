@@ -39,9 +39,9 @@ function SolutionPage() {
   return (
     <div className="min-h-screen bg-background">
       <Nav />
-      <main className="pt-20">
+      <main>
         {/* Solution Hero (Oxford Blue Dark Section) */}
-        <section className="relative overflow-hidden bg-[#002147] py-24 sm:py-32 text-white border-b border-white/10">
+        <section className="relative overflow-hidden bg-[#002147] pt-32 pb-24 sm:pt-40 sm:pb-32 text-white border-b border-white/10">
           <div className="absolute inset-0 grid-bg-dark opacity-20 pointer-events-none" />
           <div className="mx-auto max-w-[1140px] px-6 lg:px-8">
             <Link

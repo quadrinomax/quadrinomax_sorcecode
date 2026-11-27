@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { ChevronDown, ChevronRight, ArrowLeft, Menu, X, Globe } from "lucide-react";
+import { useLocation } from "@tanstack/react-router";
+import { ChevronDown, ChevronRight, ArrowLeft, Menu, X, Globe, MapPin, Mail } from "lucide-react";
 import { useContactModal } from "@/components/site/ContactModal";
 import { useLanguage, supportedLanguages } from "@/lib/i18n";
 import { wrap } from "../shared";
@@ -11,6 +12,8 @@ export function Nav() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const { openContactModal } = useContactModal();
   const { language, setLanguage, t } = useLanguage();
+  const { pathname } = useLocation();
+  const isSolid = scrolled || pathname !== "/";
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
@@ -25,8 +28,41 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 text-white transition-all duration-500 ${scrolled ? "border-b border-white/10 shadow-lg backdrop-blur-md bg-[#002147]/90" : "bg-transparent border-b border-white/0"}`}
+      className={`fixed inset-x-0 top-0 z-50 text-white transition-all duration-500 ${isSolid ? "border-b border-white/10 shadow-lg backdrop-blur-md bg-[#002147]/95" : "bg-transparent border-b border-white/0"}`}
     >
+      {/* Top Contact & Location Bar */}
+      <div className="hidden md:block bg-[#00142c] border-b border-white/10 text-[11px] text-white/80">
+        <div className={`${wrap} flex h-9 items-center justify-between gap-4`}>
+          <a
+            href="https://maps.google.com/?q=Sanskrit+Galleria,+Near+Subhash+Chowk,+Memnagar,+Ahmedabad,+Gujarat+380052"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 truncate hover:text-white transition-colors"
+          >
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#a79d96]" />
+            <span className="truncate">
+              A/615, Sanskrit Galleria, Near Subhash Chowk, Memnagar, Ahmedabad, Gujarat 380052, INDIA
+            </span>
+          </a>
+          <div className="flex shrink-0 items-center gap-5">
+            <a
+              href="mailto:contact@quadrinomax.com"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0 text-[#a79d96]" />
+              <span>contact@quadrinomax.com</span>
+            </a>
+            <a
+              href="mailto:security@quadrinomax.com"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0 text-[#a79d96]" />
+              <span>security@quadrinomax.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
       <div className={`${wrap} flex h-20 items-center justify-between`}>
         <a href="/#top" className="flex items-center gap-3">
           <img src="/main-logo.png" alt="Quadrinomax Security" className="h-20 w-auto rounded sm:h-24" />
@@ -94,8 +130,7 @@ export function Nav() {
                 {[
                   ["About Us", "/#company"],
                   ["Leadership", "/#leadership"],
-                  ["Careers", "/#careers"],
-                  ["Partnerships", "/#partnerships"],
+                  ["Careers", "/careers"],
                 ].map(([l, h]) => (
                   <a
                     key={l}
@@ -246,8 +281,7 @@ export function Nav() {
               {[
                 ["About Us", "/#company"],
                 ["Leadership", "/#leadership"],
-                ["Careers", "/#careers"],
-                ["Partnerships", "/#partnerships"],
+                ["Careers", "/careers"],
               ].map(([l, h]) => (
                 <a
                   key={l}

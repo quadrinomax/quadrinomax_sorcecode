@@ -1,15 +1,16 @@
 import {
+  ArrowUpRight,
   Cloud,
-  Code2,
-  Cpu,
-  Network,
-  Radar,
-  ShieldCheck,
+  Database,
+  Fingerprint,
+  Globe,
+  Lock,
   type LucideIcon,
 } from "lucide-react";
 
 export interface SecuritySolution {
   slug: string;
+  num: string;
   title: string;
   description: string;
   tags: string;
@@ -22,135 +23,163 @@ export interface SecuritySolution {
 
 export const securitySolutions: SecuritySolution[] = [
   {
-    slug: "cloud-security",
-    title: "Cloud Security",
-    description: "Secure your cloud infrastructure against evolving threats.",
-    tags: "AWS · Azure · GCP",
+    slug: "cybersecurity-solutions",
+    num: "01",
+    title: "Cybersecurity Solutions",
+    description:
+      "Security assessments, threat analysis, vulnerability management, and cyber risk mitigation.",
+    tags: "Risk Assessment · VAPT · Threat Intelligence · Resilience",
+    icon: Lock,
+    overview:
+      "Protect critical digital assets, networks, and enterprise infrastructure through structured risk assessments, proactive vulnerability testing, and resilient security architectures designed for high-trust environments.",
+    challenges:
+      "Organizations face rapidly evolving threat vectors, expanding attack surfaces, and complex compliance mandates. Without continuous visibility and prioritized remediation, critical vulnerabilities can remain undetected until exploitation.",
+    capabilities: [
+      "Cybersecurity Risk Assessment",
+      "Vulnerability Assessment and Penetration Testing",
+      "Threat Intelligence and Analysis",
+      "Network and Infrastructure Security",
+      "Incident Response and Cyber Resilience",
+      "Security Governance and Compliance",
+    ],
+    outcomes: [
+      "Comprehensive visibility into organizational cyber risk and exposure.",
+      "Prioritized, actionable remediation roadmaps validated by penetration testing.",
+      "Stronger incident response readiness and regulatory compliance posture.",
+    ],
+  },
+  {
+    slug: "digital-and-cyber-forensics",
+    num: "02",
+    title: "Digital and Cyber Forensics",
+    description:
+      "Digital evidence examination, forensic investigations, incident analysis, and evidence preservation.",
+    tags: "System Forensics · Mobile · Network · Cloud",
+    icon: Fingerprint,
+    overview:
+      "Support law enforcement, legal proceedings, and enterprise incident investigations with scientifically sound digital evidence acquisition, preservation, and multi-platform forensic analysis.",
+    challenges:
+      "Modern cybercrimes and security incidents span endpoints, mobile devices, encrypted cloud workloads, and volatile network traffic. Improper handling can compromise evidence integrity and chain-of-custody admissibility.",
+    capabilities: [
+      "Computer and System Forensics",
+      "Mobile Device Forensics",
+      "Network Forensics",
+      "Cloud Forensics",
+      "Cybercrime Investigation",
+      "Digital Evidence Acquisition and Preservation",
+      "Multimedia and Image Forensics",
+    ],
+    outcomes: [
+      "Forensically sound evidence preservation adhering to strict chain-of-custody standards.",
+      "Clear reconstruction of attack timelines, root causes, and adversary artifacts.",
+      "Defensible technical reporting for legal, regulatory, and investigative use.",
+    ],
+  },
+  {
+    slug: "ai-and-machine-learning",
+    num: "03",
+    title: "Artificial Intelligence and Machine Learning",
+    description:
+      "AI-enabled analytics, intelligent automation, and responsible AI implementation.",
+    tags: "AI R&D · Predictive Analytics · Computer Vision · Explainable AI",
+    icon: Database,
+    overview:
+      "Harness applied artificial intelligence, deep learning, and predictive analytics to automate complex threat detection, enhance investigative workflows, and deploy trustworthy, explainable intelligent systems.",
+    challenges:
+      "High-volume security telemetry and unstructured multimedia data overwhelm manual analysis. Meanwhile, deploying opaque or unverified AI models in security-sensitive operations introduces reliability and governance risks.",
+    capabilities: [
+      "Artificial Intelligence Research and Development",
+      "Machine Learning and Predictive Analytics",
+      "Deep Learning and Neural Networks",
+      "Computer Vision and Image Analytics",
+      "Natural Language Processing",
+      "AI-driven Cybersecurity",
+      "Responsible and Explainable AI",
+    ],
+    outcomes: [
+      "Faster anomaly detection and automated triage across large-scale datasets.",
+      "Domain-specific computer vision and NLP models tailored to operational needs.",
+      "Transparent, auditable AI systems aligned with responsible governance principles.",
+    ],
+  },
+  {
+    slug: "security-research-and-development",
+    num: "04",
+    title: "Security Research and Development",
+    description: "Applied research, prototype development, and technology evaluation.",
+    tags: "Applied R&D · Prototypes · Emerging Tech · Publications",
     icon: Cloud,
     overview:
-      "Protect cloud accounts, workloads, data, and identities with security controls designed for environments that change constantly. A coordinated cloud program helps teams understand what they run, reduce risky exposure, and respond consistently across providers.",
+      "Bridge scientific inquiry and operational deployment through dedicated cybersecurity and forensic research, rapid proof-of-concept engineering, and independent evaluation of emerging technologies.",
     challenges:
-      "Cloud resources can be created across multiple accounts and regions faster than manual reviews can keep up. Misconfigurations, excessive permissions, exposed services, and incomplete logging can leave gaps that are difficult to see from any one console.",
+      "Off-the-shelf security tools rarely address specialized national security, law enforcement, or next-generation threat scenarios. Organizations need bespoke research capabilities to validate new approaches before full-scale adoption.",
     capabilities: [
-      "Review cloud configurations, identity permissions, and externally exposed services.",
-      "Prioritize misconfigurations and vulnerabilities by business context and potential impact.",
-      "Improve workload, container, and cloud data protection controls.",
-      "Establish monitoring, logging, and response practices across cloud accounts.",
+      "Applied Cybersecurity Research",
+      "Digital Forensics Research",
+      "AI-based Security Systems",
+      "Prototype and Proof-of-Concept Development",
+      "Emerging Technology Evaluation",
+      "Collaborative Research and Innovation",
+      "Research Publications and Technical Development",
     ],
     outcomes: [
-      "A clearer inventory of cloud assets, owners, and security posture.",
-      "A prioritized remediation plan that teams can put into practice.",
-      "More consistent safeguards for access, data, workloads, and network exposure.",
+      "Validated, field-ready prototypes addressing complex security gaps.",
+      "Objective technical evaluations of emerging security platforms and tools.",
+      "Collaborative innovation backed by rigorous scientific methodology.",
     ],
   },
   {
-    slug: "endpoint-security",
-    title: "Endpoint Security",
-    description: "Protect devices and workloads with behavioral detection.",
-    tags: "EDR · XDR · MDM",
-    icon: Cpu,
+    slug: "drone-and-emerging-technology-security",
+    num: "05",
+    title: "Drone and Emerging Technology Security",
+    description:
+      "Research and advisory support for unmanned systems, counter-drone strategies, and associated security challenges.",
+    tags: "UAV Security · C-UAS · Autonomous Systems · IoT & Robotics",
+    icon: ArrowUpRight,
     overview:
-      "Strengthen security across employee devices, servers, and workloads with prevention, behavior-based detection, and response processes. Endpoint controls help security teams identify suspicious activity where it begins and contain affected devices when needed.",
+      "Address the unique cyber-physical risks of unmanned aerial vehicles (UAVs), autonomous robotics, and connected IoT ecosystems through specialized threat assessment, counter-UAS research, and policy advisory.",
     challenges:
-      "Laptops, servers, and remote devices connect from many locations and run different software. Inconsistent patching, unmanaged devices, and noisy alerts can make it harder to spot malicious behavior and understand its scope.",
+      "The rapid proliferation of commercial and autonomous drones introduces airspace, telemetry, and critical infrastructure security risks that traditional perimeter defenses are not built to detect or mitigate.",
     capabilities: [
-      "Assess endpoint coverage, sensor health, policy consistency, and device inventory.",
-      "Review detection rules and response workflows for common attack behaviors.",
-      "Improve patching, hardening, and access controls for endpoints and workloads.",
-      "Define containment and investigation steps for suspected device compromise.",
+      "UAV and Drone Security Research",
+      "Counter-Unmanned Aircraft Systems (C-UAS)",
+      "Drone Threat Assessment",
+      "Autonomous Systems Security",
+      "Drone Policy and Regulatory Research",
+      "Critical Infrastructure Protection",
+      "IoT and Robotics Security",
     ],
     outcomes: [
-      "Better visibility into protected and unmanaged endpoints.",
-      "More actionable endpoint alerts and clearer investigation procedures.",
-      "A repeatable approach to contain, investigate, and recover affected devices.",
+      "Actionable threat assessments for airspace and critical facility protection.",
+      "Informed counter-UAS evaluation and mitigation strategies.",
+      "Hardened security architectures for autonomous and IoT-enabled systems.",
     ],
   },
   {
-    slug: "network-security",
-    title: "Network Security",
-    description: "Detect and prevent intrusions across every segment.",
-    tags: "NDR · ZTNA · Firewall",
-    icon: Network,
+    slug: "technology-strategy-and-consulting",
+    num: "06",
+    title: "Technology Strategy and Consulting",
+    description:
+      "Technology roadmaps, security frameworks, governance, and digital transformation advisory.",
+    tags: "Roadmaps · GRC · Digital Transformation · Policy Advisory",
+    icon: Globe,
     overview:
-      "Reduce network risk with practical visibility, segmentation, secure access, and detection controls. A well-designed network security program helps teams understand communication paths and limit unnecessary access between users, devices, applications, and services.",
+      "Align technology modernization, cloud architecture, and national security policy with resilient cybersecurity governance and practical, phased execution roadmaps.",
     challenges:
-      "Hybrid infrastructure and legacy networks create complex paths between systems. Broad access rules and limited traffic visibility can make lateral movement difficult to detect and containment harder during an incident.",
+      "Digital transformation initiatives and AI adoption often outpace security governance, leaving leadership without clear risk frameworks, compliance alignment, or cohesive architectural direction.",
     capabilities: [
-      "Map key network zones, trust boundaries, exposed services, and critical communication paths.",
-      "Review firewall policies, remote access, and zero-trust access controls.",
-      "Identify segmentation opportunities around sensitive systems and workloads.",
-      "Improve network telemetry and intrusion detection triage processes.",
+      "Technology Strategy and Roadmap Development",
+      "Cybersecurity Governance and Risk Management",
+      "Digital Transformation Advisory",
+      "AI and Emerging Technology Strategy",
+      "Security Compliance and Framework Advisory",
+      "Enterprise Architecture and Cloud Strategy",
+      "National Security and Technology Policy Advisory",
     ],
     outcomes: [
-      "A better understanding of network exposure and high-risk pathways.",
-      "A prioritized plan to tighten access and strengthen segmentation.",
-      "Improved context for investigating suspicious network activity.",
-    ],
-  },
-  {
-    slug: "application-security",
-    title: "Application Security",
-    description: "Find and fix vulnerabilities before attackers do.",
-    tags: "SAST · DAST · API",
-    icon: Code2,
-    overview:
-      "Integrate security into the application lifecycle, from design and development through release and operation. The goal is to help engineering teams identify important weaknesses early, remediate them efficiently, and protect APIs and software dependencies.",
-    challenges:
-      "Fast release cycles, complex dependencies, and growing API surfaces can introduce vulnerabilities faster than periodic reviews catch them. Security findings are only useful when developers can understand and prioritize fixes in their delivery workflow.",
-    capabilities: [
-      "Assess application architecture, threat models, and secure development practices.",
-      "Review source code, running applications, APIs, and dependency risks.",
-      "Prioritize findings by exploitability, exposure, and business impact.",
-      "Define practical remediation guidance and security checks for CI/CD pipelines.",
-    ],
-    outcomes: [
-      "A more visible application and API attack surface.",
-      "Clearer, developer-oriented remediation priorities.",
-      "Security checks that fit into the software delivery process.",
-    ],
-  },
-  {
-    slug: "managed-security",
-    title: "Managed Security",
-    description: "An extension of your team, from strategy to operations.",
-    tags: "MSSP · vCISO · GRC",
-    icon: ShieldCheck,
-    overview:
-      "Extend your security capability with experienced guidance and operational support aligned to your organization’s risks and resources. Managed security can help establish priorities, strengthen governance, and coordinate day-to-day security work.",
-    challenges:
-      "Organizations may need specialist expertise and consistent security operations without having every role available internally. Competing priorities, changing requirements, and unclear ownership can slow improvement.",
-    capabilities: [
-      "Develop a security roadmap aligned to business priorities and risk tolerance.",
-      "Provide virtual security leadership and support for governance decisions.",
-      "Coordinate risk reviews, policy development, and compliance readiness activities.",
-      "Support security operations, incident preparation, and ongoing improvement.",
-    ],
-    outcomes: [
-      "Clearer ownership and a realistic, prioritized security roadmap.",
-      "Consistent support for security leadership and operational teams.",
-      "Better alignment between security work, business risk, and compliance needs.",
-    ],
-  },
-  {
-    slug: "security-operations",
-    title: "Security Operations",
-    description: "24/7 monitoring, threat hunting and incident response.",
-    tags: "SOC · SIEM · SOAR",
-    icon: Radar,
-    overview:
-      "Build a disciplined operational capability to monitor security signals, investigate suspicious activity, and coordinate response. Effective security operations combine useful telemetry, tuned detections, practiced workflows, and clear escalation paths.",
-    challenges:
-      "Large volumes of alerts and disconnected tools can overwhelm teams. Gaps in telemetry, inconsistent triage, and unclear incident ownership may delay investigation and response.",
-    capabilities: [
-      "Review monitoring coverage, log sources, detection logic, and escalation workflows.",
-      "Tune alerting to improve signal quality and investigation context.",
-      "Support threat hunting and investigation across endpoint, identity, cloud, and network data.",
-      "Prepare incident response playbooks, communications, and recovery coordination.",
-    ],
-    outcomes: [
-      "More consistent alert triage and incident handling.",
-      "Improved context for identifying and investigating suspicious activity.",
-      "Clearer response roles, escalation paths, and post-incident improvement actions.",
+      "Clear, executive-ready technology and cybersecurity transformation roadmaps.",
+      "Cohesive governance frameworks aligned with regulatory and operational goals.",
+      "Strategic clarity for adopting cloud, AI, and emerging security technologies.",
     ],
   },
 ];

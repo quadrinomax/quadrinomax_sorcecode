@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden border-b border-white/10 bg-[#06111f] pb-16 pt-24 text-white sm:pb-20 sm:pt-28"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden border-b border-white/10 bg-[#06111f] pb-16 pt-28 text-white sm:pb-20 sm:pt-36"
     >
       <video
         className="hero-image absolute inset-0 -z-20 h-full w-full object-cover"

@@ -32,6 +32,7 @@ export function HowWeWork() {
       Icon: ShieldCheck,
     },
   ];
+
   return (
     <section id="how-we-work" className="bg-white py-24 sm:py-32 border-b border-[#dcd8d3]">
       <div className={wrap}>
@@ -47,29 +48,64 @@ export function HowWeWork() {
           }
           sub="Every challenge demands a structured approach. Our framework combines strategic assessment, research-led innovation, purposeful delivery, and continuous improvement to create practical, secure, and sustainable technology solutions."
         />
-        <Reveal delay={100} className="mt-12">
-          <figure className="mx-auto max-w-4xl overflow-hidden rounded-lg bg-[#002147] p-5 text-white sm:p-8">
-            <h3 className="text-lg font-semibold sm:text-xl">The QuadrinoMAX Quad Framework</h3>
-            <div className="mt-5 rounded-2xl border border-white/20 p-5 sm:p-7">
-              <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-y-10">
-                {principles.map(({ title, subtitle, description, Icon }, index) => (
-                  <li key={title} className="px-1">
-                    <Icon className="h-6 w-6 text-white/80" aria-hidden="true" />
-                    <p className="mt-3 font-mono text-xs text-white/55">0{index + 1}</p>
-                    <h4 className="mt-2 font-semibold">{title}</h4>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-white/65">
+
+        <Reveal delay={100} className="mt-14">
+          <figure className="relative overflow-hidden rounded-2xl border border-[#002147]/20 bg-[#001a38] p-6 text-white shadow-xl sm:p-10 lg:p-12">
+            {/* Subtle background accent */}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(167,157,150,0.12),transparent_55%)]" />
+
+            {/* Framework Header */}
+            <div className="relative flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#a79d96]">
+                  Methodology
+                </span>
+                <h3 className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                  The QuadrinoMAX Quad Framework
+                </h3>
+              </div>
+              <span className="inline-flex w-fit items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium tracking-wide text-white/80">
+                Assess · Innovate · Deliver · Evolve
+              </span>
+            </div>
+
+            {/* 2x2 Elevated Principle Cards */}
+            <ol className="relative mt-8 grid gap-5 sm:grid-cols-2 lg:gap-6">
+              {principles.map(({ title, subtitle, description, Icon }, index) => (
+                <li
+                  key={title}
+                  className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#002552]/75 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#a79d96]/50 hover:bg-[#002c61] hover:shadow-lg sm:p-7"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors group-hover:border-[#a79d96]/40 group-hover:bg-white/15">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs font-semibold text-[#a79d96]">
+                        0{index + 1}
+                      </span>
+                    </div>
+
+                    <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a79d96]">
                       {subtitle}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-white/75">{description}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-8 border-t border-white/20 pt-5 text-center text-sm font-semibold sm:mt-10 sm:pt-6 sm:text-base">
+                    <h4 className="mt-1.5 text-lg font-semibold text-white sm:text-xl">
+                      {title}
+                    </h4>
+                    <p className="mt-3 text-sm leading-relaxed text-white/75">{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            {/* Framework Footer Bar */}
+            <figcaption className="relative mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
+              <p className="text-sm font-semibold text-white sm:text-base">
                 QuadrinoMAX — Four Principles. One Trusted Partner.
               </p>
-            </div>
-            <figcaption className="pt-4 text-center text-xs text-white/70 sm:pt-5">
-              Assess. Innovate. Deliver. Evolve.
+              <span className="font-mono text-xs uppercase tracking-widest text-white/55">
+                Structured Security Delivery
+              </span>
             </figcaption>
           </figure>
         </Reveal>
@@ -77,4 +113,3 @@ export function HowWeWork() {
     </section>
   );
 }
-

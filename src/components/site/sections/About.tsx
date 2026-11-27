@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useContactModal } from "@/components/site/ContactModal";
 import { useLanguage } from "@/lib/i18n";
 import { Count, Reveal, wrap } from "../shared";
@@ -141,52 +142,69 @@ export function About() {
               {[
                 {
                   name: "Mr. Dharmesh Navnitlal Vandra",
+                  designation: "Director, Management & Strategic Planning",
                   image: "/person_photos/Dharmesh.jpeg",
                 },
-                { name: "Mr. Krutal Harshadbhai Shah", image: "/person_photos/Krutal.jpeg" },
-                { name: "Mr. Nitin Pravinchandra Jain", image: "/person_photos/Nitin.jpeg" },
-                { name: "Mr. Vinay Aseri", image: "/person_photos/Vinay.jpeg" },
-              ].map(({ name, image }) => (
-                <li key={name} className="overflow-hidden rounded-md border border-[#dcd8d3]">
-                  <img
-                    src={image}
-                    alt={name}
-                    loading="lazy"
-                    className="aspect-[3/4] w-full object-cover object-top"
-                  />
-                  <p className="px-3 py-3 text-sm font-medium text-[#002147]">{name}</p>
+                {
+                  name: "Mr. Krutal Harshadbhai Shah",
+                  designation: "Director, Technical & Administration",
+                  image: "/person_photos/Krutal.jpeg",
+                },
+                {
+                  name: "Mr. Nitin Pravinchandra Jain",
+                  designation: "Director, Finance & Business Executive",
+                  image: "/person_photos/Nitin.jpeg",
+                },
+                {
+                  name: "Mr. Vinay Aseri",
+                  designation: "Director, Technical Operations & Research",
+                  image: "/person_photos/Vinay.jpeg",
+                },
+              ].map(({ name, designation, image }) => (
+                <li
+                  key={name}
+                  className="flex flex-col overflow-hidden rounded-md border border-[#dcd8d3] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="aspect-square w-full overflow-hidden bg-[#f3f1ee]">
+                    <img
+                      src={image}
+                      alt={name}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-center p-3.5 text-center">
+                    <p className="text-sm font-semibold text-[#002147]">{name}</p>
+                    <p className="mt-1 text-xs leading-snug text-[#5c6f84]">{designation}</p>
+                  </div>
                 </li>
               ))}
             </ul>
           </Reveal>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <article id="careers" className="rounded-lg bg-[#002147] p-7 text-white sm:p-9">
-            <h3 className="text-lg font-semibold">Careers — Innovate with Purpose</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/70 text-pretty">
-              Join an elite team of security researchers, forensic analysts, and software engineers
-              building mission-critical technologies that safeguard essential systems worldwide.
-            </p>
-            <button
-              onClick={() => openContactModal("Career opportunities")}
-              className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white"
+        <div className="mt-12">
+          <article
+            id="careers"
+            className="flex flex-col justify-between gap-6 rounded-lg bg-[#002147] p-8 text-white sm:p-10 md:flex-row md:items-center"
+          >
+            <div className="max-w-2xl">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#a79d96]">
+                Careers at QuadrinoMAX
+              </span>
+              <h3 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">
+                Careers — Innovate with Purpose
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/75 text-pretty">
+                Join an elite team of security researchers, forensic analysts, and software engineers
+                building mission-critical technologies that safeguard essential systems worldwide.
+              </p>
+            </div>
+            <Link
+              to="/careers"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#002147] transition-all hover:bg-[#f3f1ee]"
             >
-              Explore career opportunities <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </article>
-          <article id="partnerships" className="rounded-lg bg-[#002147] p-7 text-white sm:p-9">
-            <h3 className="text-lg font-semibold">Partnerships — Advancing Security Together</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/70 text-pretty">
-              We collaborate with law enforcement, defense organizations, academic laboratories,
-              and industry leaders to accelerate security breakthroughs and address evolving
-              threats together.
-            </p>
-            <button
-              onClick={() => openContactModal("Partnership opportunities")}
-              className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white"
-            >
-              Explore partnership opportunities <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+              Explore Careers Page <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </article>
         </div>
       </div>
