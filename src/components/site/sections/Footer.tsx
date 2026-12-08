@@ -48,19 +48,10 @@ export function Footer() {
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-[#a79d96] shrink-0" />
                 <a
-                  href="mailto:security@quadrinomax.com"
+                  href="mailto:info@quadrinomax.com"
                   className="hover:text-white transition-colors"
                 >
-                  security@quadrinomax.com
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-[#a79d96] shrink-0" />
-                <a
-                  href="mailto:contact@quadrinomax.com"
-                  className="hover:text-white transition-colors"
-                >
-                  contact@quadrinomax.com
+                  info@quadrinomax.com
                 </a>
               </div>
               <div className="flex items-center gap-2.5 text-white/60">

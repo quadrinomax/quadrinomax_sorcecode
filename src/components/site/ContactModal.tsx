@@ -115,7 +115,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
       "",
       formData.message.trim(),
     ].join("\n");
-    window.location.href = `mailto:security@quadrinomax.com?subject=${encodeURIComponent(`QuadrinoMAX enquiry: ${selectedObjective}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:info@quadrinomax.com?subject=${encodeURIComponent(`QuadrinoMAX enquiry: ${selectedObjective}`)}&body=${encodeURIComponent(body)}`;
     setIsOpen(false);
     setFormData({ name: "", email: "", company: "", message: "" });
     setObjective("Technology and security consultation");

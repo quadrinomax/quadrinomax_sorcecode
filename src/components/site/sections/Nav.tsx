@@ -46,18 +46,11 @@ export function Nav() {
           </a>
           <div className="flex shrink-0 items-center gap-5">
             <a
-              href="mailto:contact@quadrinomax.com"
+              href="mailto:info@quadrinomax.com"
               className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <Mail className="h-3.5 w-3.5 shrink-0 text-[#a79d96]" />
-              <span>contact@quadrinomax.com</span>
-            </a>
-            <a
-              href="mailto:security@quadrinomax.com"
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-            >
-              <Mail className="h-3.5 w-3.5 shrink-0 text-[#a79d96]" />
-              <span>security@quadrinomax.com</span>
+              <span>info@quadrinomax.com</span>
             </a>
           </div>
         </div>
