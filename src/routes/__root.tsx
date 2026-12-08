@@ -1,14 +1,18 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  useLocation,
   useRouter,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+
+const rawGaId = import.meta.env["VITE_GA_MEASUREMENT_ID"];
+const GA_MEASUREMENT_ID = typeof rawGaId === "string" ? rawGaId.trim() : "";
 
 import appCss from "../styles.css?url";
 
@@ -111,6 +115,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/quadrinomax-icon.png", type: "image/png" },
     ],
+    scripts: GA_MEASUREMENT_ID
+      ? [
+          {
+            src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`,
+            async: true,
+          },
+          {
+            children: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });`,
+          },
+        ]
+      : [],
   }),
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -121,6 +136,23 @@ import { ContactModalProvider } from "@/components/site/ContactModal";
 import { Toaster } from "@/components/ui/sonner";
 import { LanguageProvider } from "@/lib/i18n";
 
+function GoogleAnalyticsTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!GA_MEASUREMENT_ID) return;
+    const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === "function") {
+      gtag("event", "page_view", {
+        page_path: location.href,
+        page_title: document.title,
+      });
+    }
+  }, [location.href]);
+
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -129,6 +161,7 @@ function RootComponent() {
       <QueryClientProvider client={queryClient}>
         <LanguageProvider>
           <ContactModalProvider>
+            <GoogleAnalyticsTracker />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
             <Toaster position="top-right" richColors />
