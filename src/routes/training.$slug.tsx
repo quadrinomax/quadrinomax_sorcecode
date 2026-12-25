@@ -2,24 +2,41 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, GraduationCap } from "lucide-react";
 import { Footer, Nav } from "@/components/site/Sections";
 import { useContactModal } from "@/components/site/ContactModal";
+import { breadcrumbJsonLd, buildPageHead, serviceJsonLd } from "@/lib/seo";
 import { trainingPrograms } from "@/lib/training";
 
 export const Route = createFileRoute("/training/$slug")({
   head: ({ params }) => {
     const program = trainingPrograms.find((item) => item.slug === params.slug);
-    return {
-      meta: [
-        {
-          title: program
-            ? `${program.title} — QuadrinoMAX Training`
-            : "Training & Development — QuadrinoMAX Security",
-        },
-        {
-          name: "description",
-          content: program?.description ?? "Explore QuadrinoMAX training and development programmes.",
-        },
+    if (!program) {
+      return buildPageHead({
+        title: "Training & Development — QuadrinoMAX Security",
+        description: "Explore QuadrinoMAX training and development programmes.",
+        path: `/training/${params.slug}`,
+        noIndex: true,
+      });
+    }
+    const path = `/training/${program.slug}`;
+    return buildPageHead({
+      title: `${program.title} — QuadrinoMAX Training`,
+      description: `${program.description} ${program.overview}`,
+      path,
+      image: program.image,
+      keywords: [program.title, ...program.items, "QuadrinoMAX Training"],
+      jsonLd: [
+        serviceJsonLd({
+          name: program.title,
+          description: program.description,
+          path,
+          category: "Training & Professional Development",
+        }),
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Training", path: "/#training" },
+          { name: program.title, path },
+        ]),
       ],
-    };
+    });
   },
   component: TrainingProgramPage,
 });

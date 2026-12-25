@@ -3,23 +3,39 @@ import { ArrowLeft, ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { Footer, Nav } from "@/components/site/Sections";
 import { useContactModal } from "@/components/site/ContactModal";
 import { industriesData } from "@/lib/industries";
+import { breadcrumbJsonLd, buildPageHead, serviceJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/industries/$slug")({
   head: ({ params }) => {
     const industry = industriesData.find((item) => item.slug === params.slug);
-    return {
-      meta: [
-        {
-          title: industry
-            ? `${industry.name} — QuadrinoMAX Security`
-            : "Industries — QuadrinoMAX Security",
-        },
-        {
-          name: "description",
-          content: industry?.description ?? "Explore QuadrinoMAX industry-focused security solutions.",
-        },
+    if (!industry) {
+      return buildPageHead({
+        title: "Industries — QuadrinoMAX Security",
+        description: "Explore QuadrinoMAX industry-focused security solutions.",
+        path: `/industries/${params.slug}`,
+        noIndex: true,
+      });
+    }
+    const path = `/industries/${industry.slug}`;
+    return buildPageHead({
+      title: `${industry.name} — QuadrinoMAX Security`,
+      description: `${industry.description} ${industry.overview}`,
+      path,
+      keywords: [industry.name, ...industry.points, "QuadrinoMAX"],
+      jsonLd: [
+        serviceJsonLd({
+          name: `${industry.name} Security`,
+          description: industry.description,
+          path,
+          category: industry.name,
+        }),
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Industries", path: "/#industries" },
+          { name: industry.name, path },
+        ]),
       ],
-    };
+    });
   },
   component: IndustryPage,
 });

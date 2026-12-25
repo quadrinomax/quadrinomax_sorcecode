@@ -2,24 +2,40 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { Footer, Nav } from "@/components/site/Sections";
 import { useContactModal } from "@/components/site/ContactModal";
+import { breadcrumbJsonLd, buildPageHead, serviceJsonLd } from "@/lib/seo";
 import { securitySolutions } from "@/lib/solutions";
 
 export const Route = createFileRoute("/solutions/$slug")({
   head: ({ params }) => {
     const solution = securitySolutions.find((item) => item.slug === params.slug);
-    return {
-      meta: [
-        {
-          title: solution
-            ? `${solution.title} — Quadrinomax Security`
-            : "Security Solutions — Quadrinomax Security",
-        },
-        {
-          name: "description",
-          content: solution?.description ?? "Explore Quadrinomax Security services.",
-        },
+    if (!solution) {
+      return buildPageHead({
+        title: "Security Solutions — QuadrinoMAX Security",
+        description: "Explore QuadrinoMAX Security services.",
+        path: `/solutions/${params.slug}`,
+        noIndex: true,
+      });
+    }
+    const path = `/solutions/${solution.slug}`;
+    return buildPageHead({
+      title: `${solution.title} — QuadrinoMAX Security`,
+      description: `${solution.description} ${solution.overview}`,
+      path,
+      keywords: [solution.title, ...solution.capabilities, "QuadrinoMAX"],
+      jsonLd: [
+        serviceJsonLd({
+          name: solution.title,
+          description: solution.description,
+          path,
+          category: "Cybersecurity & Technology Solutions",
+        }),
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Solutions", path: "/#solutions" },
+          { name: solution.title, path },
+        ]),
       ],
-    };
+    });
   },
   component: SolutionPage,
 });

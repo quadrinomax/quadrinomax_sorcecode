@@ -11,20 +11,26 @@ import {
 } from "lucide-react";
 import { Footer, Nav } from "@/components/site/Sections";
 import { useContactModal } from "@/components/site/ContactModal";
+import { breadcrumbJsonLd, buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/careers")({
-  head: () => ({
-    meta: [
-      {
-        title: "Careers — QuadrinoMAX Security",
-      },
-      {
-        name: "description",
-        content:
-          "Explore career opportunities in cybersecurity, digital forensics, AI research, and technology consulting at QuadrinoMAX.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Careers — QuadrinoMAX Security",
+      description:
+        "Explore career opportunities in cybersecurity, digital forensics, AI research, and technology consulting at QuadrinoMAX.",
+      path: "/careers",
+      keywords: [
+        "QuadrinoMAX careers",
+        "cybersecurity jobs",
+        "digital forensics careers",
+        "AI security research",
+      ],
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Careers", path: "/careers" },
+      ]),
+    }),
   component: CareersPage,
 });
 

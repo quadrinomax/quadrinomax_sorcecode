@@ -1,5 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  buildPageHead,
+  faqJsonLd,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
+import {
   Nav,
   Hero,
   Solutions,
@@ -15,24 +21,23 @@ import {
 } from "@/components/site/Sections";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "QuadrinoMAX — Technology, Research & Security" },
-      {
-        name: "description",
-        content:
-          "QuadrinoMAX delivers cybersecurity, digital forensics, research and development, training, and technology consultancy.",
-      },
-      { property: "og:title", content: "QuadrinoMAX — Technology, Research & Security" },
-      {
-        property: "og:description",
-        content:
-          "Technology-driven solutions and research-led innovation for security and digital resilience.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "QuadrinoMAX — Technology, Research & Security",
+      description:
+        "QuadrinoMAX delivers cybersecurity, digital forensics, artificial intelligence research, professional training, and technology consultancy.",
+      path: "/",
+      keywords: [
+        "QuadrinoMAX",
+        "cybersecurity",
+        "digital forensics",
+        "AI security research",
+        "drone security",
+        "technology consultancy",
+        "Ahmedabad",
+      ],
+      jsonLd: [organizationJsonLd(), websiteJsonLd(), faqJsonLd()],
+    }),
   component: Index,
 });
 
